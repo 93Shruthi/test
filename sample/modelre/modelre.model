@@ -1,0 +1,1020 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE focus-model [
+]>
+<!--A banking test model covering search criteria, flight availability, passenger details, and booking status, plus 3 additional attributes.--><focus-model auxDataFilesFolder="" classifyAttributesEnabled="false" frea_ai_smart_comment="" inputOutput="false" manual="true">
+    <model-identification modelTag="@sample @1 @sample_Banking @agentic_generated">
+        <model-identification-field name="Application Name" partOfTag="true" value="sample"/>
+        <model-identification-field name="Application code version #" partOfTag="true" value="1"/>
+        <model-identification-field name="Application Function" partOfTag="true" value="sample_Banking"/>
+        <model-identification-field name="Updated Reason" partOfTag="false" value="New Model"/>
+        <model-identification-field name="Created By" partOfTag="false" value="dona.sebastian_agentic"/>
+        <model-identification-field name="Created Date and Time" partOfTag="false" value="18 Dec 2026 12:55:38"/>
+        <model-identification-field name="Updated By" partOfTag="false" value="dona.sebastian"/>
+        <model-identification-field name="Updated Date and Time" partOfTag="false" value="18 Dec 2026 12:57:04"/>
+        <model-identification-field name="Application Sub Function" partOfTag="true" value="agentic_generated"/>
+        <model-identification-field name="Test Stage" partOfTag="false" value=""/>
+        <model-identification-field name="Criticality" partOfTag="false" value=""/>
+        <model-identification-field name="Project" partOfTag="false" value=""/>
+        <model-identification-field name="Epic" partOfTag="false" value=""/>
+        <model-identification-field name="Feature" partOfTag="false" value=""/>
+        <model-identification-field name="User Story" partOfTag="false" value=""/>
+        <model-identification-field name="Git Comments" partOfTag="false" value=""/>
+        <model-identification-field name="Use attribute pool" partOfTag="false" value="false"/>
+    </model-identification>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="search_criteria" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1 @sample_Banking @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Source_City" neg-value="false" weight="0"/>
+        <value name="Destination_City" neg-value="false" weight="0"/>
+        <value name="Travel_Date" neg-value="false" weight="0"/>
+        <value name="Number_Of_Passengers" neg-value="false" weight="0"/>
+        <value name="invalid_search_criteria" neg-value="true" weight="0"/>
+        <requirement ID="model_req178ABDuuuu"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="flight_availability" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1 @sample_Banking @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Available" neg-value="false" weight="0"/>
+        <value name="Not_Available" neg-value="true" weight="0"/>
+        <requirement ID="model_req178ABDuuuu"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="passenger_details" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1 @sample_Banking @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="NotEmpty" neg-value="false" weight="0"/>
+        <value name="Empty" neg-value="true" weight="0"/>
+        <requirement ID="model_req178ABDuuuu"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="booking_status" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1 @sample_Banking @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Confirmed" neg-value="false" weight="0"/>
+        <value name="Not_Confirmed" neg-value="true" weight="0"/>
+        <requirement ID="model_req178ABDuuuu"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="booking_id" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1 @sample_Banking @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Generated" neg-value="false" weight="0"/>
+        <value name="Not_Generated" neg-value="true" weight="0"/>
+        <requirement ID="model_req178ABDuuuu"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="requested_action" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1 @sample_Banking @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="View_Booking" neg-value="false" weight="0"/>
+        <value name="Modify_Booking" neg-value="false" weight="0"/>
+        <value name="Cancel_Booking" neg-value="false" weight="0"/>
+        <requirement ID="model_req178ABDuuuu"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="cancellation_status" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1 @sample_Banking @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Cancelled" neg-value="false" weight="0"/>
+        <value name="Not_Cancelled" neg-value="true" weight="0"/>
+        <requirement ID="model_req178ABDuuuu"/>
+    </attribute>
+    <restriction expression="!(search_criteria.equals(&quot;invalid_search_criteria&quot;)) || !flight_availability.equals(&quot;Available&quot;)" group="" groupedExpression="!(search_criteria.equals(&quot;invalid_search_criteria&quot;)) || !flight_availability.equals(&quot;Available&quot;)" iff="false" isActive="false" isAutoGenerated="false" name="" type="If-Then">
+        <requirement ID="model_req178ABDuuuu"/>
+        <if-expr is_or="false">
+            <focus-ctd-cond attribute="search_criteria" operation="Equals">
+                <focus-ctd-cond-val value="invalid_search_criteria"/>
+            </focus-ctd-cond>
+        </if-expr>
+        <then-expr is_or="false">
+            <focus-ctd-cond attribute="flight_availability" operation="Doesn't Equal">
+                <focus-ctd-cond-val value="Available"/>
+            </focus-ctd-cond>
+        </then-expr>
+    </restriction>
+    <restriction expression="!(flight_availability.equals(&quot;Not_Available&quot;)) || !booking_status.equals(&quot;Confirmed&quot;)" group="" groupedExpression="!(flight_availability.equals(&quot;Not_Available&quot;)) || !booking_status.equals(&quot;Confirmed&quot;)" iff="false" isActive="false" isAutoGenerated="false" name="" type="If-Then">
+        <requirement ID="model_req178ABDuuuu"/>
+        <if-expr is_or="false">
+            <focus-ctd-cond attribute="flight_availability" operation="Equals">
+                <focus-ctd-cond-val value="Not_Available"/>
+            </focus-ctd-cond>
+        </if-expr>
+        <then-expr is_or="false">
+            <focus-ctd-cond attribute="booking_status" operation="Doesn't Equal">
+                <focus-ctd-cond-val value="Confirmed"/>
+            </focus-ctd-cond>
+        </then-expr>
+    </restriction>
+    <restriction expression="!(passenger_details.equals(&quot;Empty&quot;)) || !booking_status.equals(&quot;Confirmed&quot;)" group="" groupedExpression="!(passenger_details.equals(&quot;Empty&quot;)) || !booking_status.equals(&quot;Confirmed&quot;)" iff="false" isActive="false" isAutoGenerated="false" name="" type="If-Then">
+        <requirement ID="model_req178ABDuuuu"/>
+        <if-expr is_or="false">
+            <focus-ctd-cond attribute="passenger_details" operation="Equals">
+                <focus-ctd-cond-val value="Empty"/>
+            </focus-ctd-cond>
+        </if-expr>
+        <then-expr is_or="false">
+            <focus-ctd-cond attribute="booking_status" operation="Doesn't Equal">
+                <focus-ctd-cond-val value="Confirmed"/>
+            </focus-ctd-cond>
+        </then-expr>
+    </restriction>
+    <restriction expression="!(booking_status.equals(&quot;Not_Confirmed&quot;)) || !booking_id.equals(&quot;Generated&quot;)" group="" groupedExpression="!(booking_status.equals(&quot;Not_Confirmed&quot;)) || !booking_id.equals(&quot;Generated&quot;)" iff="false" isActive="false" isAutoGenerated="false" name="" type="If-Then">
+        <requirement ID="model_req178ABDuuuu"/>
+        <if-expr is_or="false">
+            <focus-ctd-cond attribute="booking_status" operation="Equals">
+                <focus-ctd-cond-val value="Not_Confirmed"/>
+            </focus-ctd-cond>
+        </if-expr>
+        <then-expr is_or="false">
+            <focus-ctd-cond attribute="booking_id" operation="Doesn't Equal">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+        </then-expr>
+    </restriction>
+    <restriction expression="!(booking_id.equals(&quot;Not_Generated&quot;)) || !cancellation_status.equals(&quot;Cancelled&quot;)" group="" groupedExpression="!(booking_id.equals(&quot;Not_Generated&quot;)) || !cancellation_status.equals(&quot;Cancelled&quot;)" iff="false" isActive="false" isAutoGenerated="false" name="" type="If-Then">
+        <requirement ID="model_req178ABDuuuu"/>
+        <if-expr is_or="false">
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Not_Generated"/>
+            </focus-ctd-cond>
+        </if-expr>
+        <then-expr is_or="false">
+            <focus-ctd-cond attribute="cancellation_status" operation="Doesn't Equal">
+                <focus-ctd-cond-val value="Cancelled"/>
+            </focus-ctd-cond>
+        </then-expr>
+    </restriction>
+    <negative-combination>
+        <attr-value attribute="booking_id" value="Not_Generated"/>
+    </negative-combination>
+    <negative-combination>
+        <attr-value attribute="passenger_details" value="Empty"/>
+    </negative-combination>
+    <negative-combination>
+        <attr-value attribute="flight_availability" value="Not_Available"/>
+    </negative-combination>
+    <negative-combination>
+        <attr-value attribute="booking_status" value="Not_Confirmed"/>
+    </negative-combination>
+    <negative-combination>
+        <attr-value attribute="cancellation_status" value="Not_Cancelled"/>
+    </negative-combination>
+    <negative-combination>
+        <attr-value attribute="search_criteria" value="invalid_search_criteria"/>
+    </negative-combination>
+    <requirements-collection>
+        <requirement-node Ambiguity="" Complexity="Simple" DocumentName="" Keywords="" Ranking="2147483647" RequirementDescription="" RequirementId="model_req178ABDuuuu" Restrictions=""/>
+    </requirements-collection>
+    <coverage-reqs-sets defaultCoverageRequirementsSet="Default">
+        <coverage-reqs-set description="" name="Default">
+            <coverage-req>
+                <attribute name="search_criteria"/>
+                <attribute name="flight_availability"/>
+                <attribute name="passenger_details"/>
+                <attribute name="booking_status"/>
+                <attribute name="booking_id"/>
+                <attribute name="requested_action"/>
+                <attribute name="cancellation_status"/>
+                <coverage-goal coverage-goal-val="1"/>
+            </coverage-req>
+        </coverage-reqs-set>
+    </coverage-reqs-sets>
+    <neg-coverage-reqs-sets defaultCoverageRequirementsSet="SingleNegativeCoverageRequirementsSet" isAutoNegCoverageRequirements="true">
+        <coverage-reqs-set description="" name="SingleNegativeCoverageRequirementsSet">
+            <coverage-req>
+                <coverage-goal coverage-goal-val="1"/>
+                <negative-attribute-combination>
+                    <attribute name="booking_id"/>
+                </negative-attribute-combination>
+            </coverage-req>
+            <coverage-req>
+                <coverage-goal coverage-goal-val="1"/>
+                <negative-attribute-combination>
+                    <attribute name="passenger_details"/>
+                </negative-attribute-combination>
+            </coverage-req>
+            <coverage-req>
+                <coverage-goal coverage-goal-val="1"/>
+                <negative-attribute-combination>
+                    <attribute name="flight_availability"/>
+                </negative-attribute-combination>
+            </coverage-req>
+            <coverage-req>
+                <coverage-goal coverage-goal-val="1"/>
+                <negative-attribute-combination>
+                    <attribute name="booking_status"/>
+                </negative-attribute-combination>
+            </coverage-req>
+            <coverage-req>
+                <coverage-goal coverage-goal-val="1"/>
+                <negative-attribute-combination>
+                    <attribute name="cancellation_status"/>
+                </negative-attribute-combination>
+            </coverage-req>
+            <coverage-req>
+                <coverage-goal coverage-goal-val="1"/>
+                <negative-attribute-combination>
+                    <attribute name="search_criteria"/>
+                </negative-attribute-combination>
+            </coverage-req>
+        </coverage-reqs-set>
+    </neg-coverage-reqs-sets>
+    <focus-ctd-decoration decorationName="DefaultTestCaseNameDecoration" decorationType="testCaseName" isActiveDecoration="false"/>
+    <focus-ctd-decoration decorationName="DefaultFreeStyleDecoration" decorationType="freeStyle" isActiveDecoration="false"/>
+    <focus-ctd-decoration decorationName="DefaultCucumberDecoration" decorationType="cucumberDecoration" isActiveDecoration="false"/>
+    <focus-ctd-decoration decorationName="DefaultStructuredDecoration" decorationType="structuredDecoration" isActiveDecoration="true">
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-1" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="TC1"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="search_criteria" operation="Equals">
+                <focus-ctd-cond-val value="Source_City"/>
+                <focus-ctd-cond-val value="Destination_City"/>
+                <focus-ctd-cond-val value="Travel_Date"/>
+                <focus-ctd-cond-val value="Number_Of_Passengers"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="flight_availability" operation="Equals">
+                <focus-ctd-cond-val value="Available"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-1" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
+            <requirement ID="model_req178ABDuuuu"/>
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Search flights with valid source, destination, travel date and passenger count and view available flights"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="search_criteria" operation="Equals">
+                <focus-ctd-cond-val value="Source_City"/>
+                <focus-ctd-cond-val value="Destination_City"/>
+                <focus-ctd-cond-val value="Travel_Date"/>
+                <focus-ctd-cond-val value="Number_Of_Passengers"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="flight_availability" operation="Equals">
+                <focus-ctd-cond-val value="Available"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-1" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Verifies that a search using all valid criteria returns available flights that can be compared by price."/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="search_criteria" operation="Equals">
+                <focus-ctd-cond-val value="Source_City"/>
+                <focus-ctd-cond-val value="Destination_City"/>
+                <focus-ctd-cond-val value="Travel_Date"/>
+                <focus-ctd-cond-val value="Number_Of_Passengers"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="flight_availability" operation="Equals">
+                <focus-ctd-cond-val value="Available"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-1" negative="false" suppressNewLine="false" triggerType="Preconditions">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="System under test is accessible&#10;Flight search is available to the user"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="search_criteria" operation="Equals">
+                <focus-ctd-cond-val value="Source_City"/>
+                <focus-ctd-cond-val value="Destination_City"/>
+                <focus-ctd-cond-val value="Travel_Date"/>
+                <focus-ctd-cond-val value="Number_Of_Passengers"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="flight_availability" operation="Equals">
+                <focus-ctd-cond-val value="Available"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-1" negative="false" suppressNewLine="false" triggerType="Test_Data">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="search_criteria=Source_City,Destination_City,Travel_Date,Number_Of_Passengers&#10;flight_availability=Available"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="search_criteria" operation="Equals">
+                <focus-ctd-cond-val value="Source_City"/>
+                <focus-ctd-cond-val value="Destination_City"/>
+                <focus-ctd-cond-val value="Travel_Date"/>
+                <focus-ctd-cond-val value="Number_Of_Passengers"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="flight_availability" operation="Equals">
+                <focus-ctd-cond-val value="Available"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-1" negative="false" suppressNewLine="false" triggerType="Test_Steps">
+            <focus-ctd-multiple-template>
+                <focus-ctd-multiple-template-testSteps>
+                    <focus-ctd-template text="Navigate to the flight search page."/>
+                    <focus-ctd-template text="Enter a valid Source_City, Destination_City, Travel_Date and Number_Of_Passengers."/>
+                    <focus-ctd-template text="Submit the search."/>
+                    <focus-ctd-template text="Review the list of returned flights and compare their ticket prices."/>
+                </focus-ctd-multiple-template-testSteps>
+                <focus-ctd-multiple-template-expectedResults>
+                    <focus-ctd-template text="The search page displays input fields for source city, destination city, travel date and number of passengers."/>
+                    <focus-ctd-template text="All entered search criteria are accepted without error."/>
+                    <focus-ctd-template text="The system displays the available flights for the entered criteria."/>
+                    <focus-ctd-template text="Ticket prices for the available flights are displayed so that they can be compared."/>
+                </focus-ctd-multiple-template-expectedResults>
+                <focus-ctd-multiple-template-additionalInfo/>
+            </focus-ctd-multiple-template>
+            <focus-ctd-cond attribute="search_criteria" operation="Equals">
+                <focus-ctd-cond-val value="Source_City"/>
+                <focus-ctd-cond-val value="Destination_City"/>
+                <focus-ctd-cond-val value="Travel_Date"/>
+                <focus-ctd-cond-val value="Number_Of_Passengers"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="flight_availability" operation="Equals">
+                <focus-ctd-cond-val value="Available"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-2" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="TC2"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="search_criteria" operation="Equals">
+                <focus-ctd-cond-val value="invalid_search_criteria"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-2" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
+            <requirement ID="model_req178ABDuuuu"/>
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Search with invalid search criteria is rejected and no flights are offered"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="search_criteria" operation="Equals">
+                <focus-ctd-cond-val value="invalid_search_criteria"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-2" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Verifies that a search containing invalid search criteria is blocked and does not return available flights."/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="search_criteria" operation="Equals">
+                <focus-ctd-cond-val value="invalid_search_criteria"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-2" negative="false" suppressNewLine="false" triggerType="Preconditions">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="System under test is accessible&#10;Flight search is available to the user"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="search_criteria" operation="Equals">
+                <focus-ctd-cond-val value="invalid_search_criteria"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-2" negative="false" suppressNewLine="false" triggerType="Test_Data">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="search_criteria=invalid_search_criteria"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="search_criteria" operation="Equals">
+                <focus-ctd-cond-val value="invalid_search_criteria"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-2" negative="false" suppressNewLine="false" triggerType="Test_Steps">
+            <focus-ctd-multiple-template>
+                <focus-ctd-multiple-template-testSteps>
+                    <focus-ctd-template text="Navigate to the flight search page."/>
+                    <focus-ctd-template text="Enter invalid search criteria in the search fields."/>
+                    <focus-ctd-template text="Submit the search."/>
+                    <focus-ctd-template text="Check whether any flights are listed."/>
+                </focus-ctd-multiple-template-testSteps>
+                <focus-ctd-multiple-template-expectedResults>
+                    <focus-ctd-template text="The search page is displayed."/>
+                    <focus-ctd-template text="The invalid search criteria are entered."/>
+                    <focus-ctd-template text="The search is rejected and blocked."/>
+                    <focus-ctd-template text="No flights are shown as available for the invalid search."/>
+                </focus-ctd-multiple-template-expectedResults>
+                <focus-ctd-multiple-template-additionalInfo/>
+            </focus-ctd-multiple-template>
+            <focus-ctd-cond attribute="search_criteria" operation="Equals">
+                <focus-ctd-cond-val value="invalid_search_criteria"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-3" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="TC3"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="flight_availability" operation="Equals">
+                <focus-ctd-cond-val value="Not_Available"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-3" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
+            <requirement ID="model_req178ABDuuuu"/>
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Selected flight not available prevents booking confirmation"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="flight_availability" operation="Equals">
+                <focus-ctd-cond-val value="Not_Available"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-3" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Verifies that when a flight is not available, the system does not allow a booking to be confirmed."/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="flight_availability" operation="Equals">
+                <focus-ctd-cond-val value="Not_Available"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-3" negative="false" suppressNewLine="false" triggerType="Preconditions">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="System under test is accessible&#10;Flight search is available to the user"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="flight_availability" operation="Equals">
+                <focus-ctd-cond-val value="Not_Available"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-3" negative="false" suppressNewLine="false" triggerType="Test_Data">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="flight_availability=Not_Available"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="flight_availability" operation="Equals">
+                <focus-ctd-cond-val value="Not_Available"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-3" negative="false" suppressNewLine="false" triggerType="Test_Steps">
+            <focus-ctd-multiple-template>
+                <focus-ctd-multiple-template-testSteps>
+                    <focus-ctd-template text="Navigate to the flight search page."/>
+                    <focus-ctd-template text="Search for a flight that is not available."/>
+                    <focus-ctd-template text="Select the unavailable flight and attempt to proceed to booking."/>
+                    <focus-ctd-template text="Check the booking outcome."/>
+                </focus-ctd-multiple-template-testSteps>
+                <focus-ctd-multiple-template-expectedResults>
+                    <focus-ctd-template text="The search results page is displayed."/>
+                    <focus-ctd-template text="The flight is shown as not available."/>
+                    <focus-ctd-template text="Proceeding to booking is blocked."/>
+                    <focus-ctd-template text="No booking confirmation is generated."/>
+                </focus-ctd-multiple-template-expectedResults>
+                <focus-ctd-multiple-template-additionalInfo/>
+            </focus-ctd-multiple-template>
+            <focus-ctd-cond attribute="flight_availability" operation="Equals">
+                <focus-ctd-cond-val value="Not_Available"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-4" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="TC4"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="passenger_details" operation="Equals">
+                <focus-ctd-cond-val value="Empty"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-4" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
+            <requirement ID="model_req178ABDuuuu"/>
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Empty passenger details prevent booking confirmation"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="passenger_details" operation="Equals">
+                <focus-ctd-cond-val value="Empty"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-4" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Verifies that a booking with empty passenger details is not confirmed."/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="passenger_details" operation="Equals">
+                <focus-ctd-cond-val value="Empty"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-4" negative="false" suppressNewLine="false" triggerType="Preconditions">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="System under test is accessible&#10;A flight has been selected for booking"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="passenger_details" operation="Equals">
+                <focus-ctd-cond-val value="Empty"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-4" negative="false" suppressNewLine="false" triggerType="Test_Data">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="passenger_details=Empty"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="passenger_details" operation="Equals">
+                <focus-ctd-cond-val value="Empty"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-4" negative="false" suppressNewLine="false" triggerType="Test_Steps">
+            <focus-ctd-multiple-template>
+                <focus-ctd-multiple-template-testSteps>
+                    <focus-ctd-template text="Select a preferred flight."/>
+                    <focus-ctd-template text="Leave the passenger details empty."/>
+                    <focus-ctd-template text="Attempt to submit the booking."/>
+                    <focus-ctd-template text="Check the booking outcome."/>
+                </focus-ctd-multiple-template-testSteps>
+                <focus-ctd-multiple-template-expectedResults>
+                    <focus-ctd-template text="The passenger details form is displayed."/>
+                    <focus-ctd-template text="The passenger details remain empty."/>
+                    <focus-ctd-template text="The booking is not submitted and is not confirmed."/>
+                    <focus-ctd-template text="No booking confirmation with a booking ID is generated."/>
+                </focus-ctd-multiple-template-expectedResults>
+                <focus-ctd-multiple-template-additionalInfo/>
+            </focus-ctd-multiple-template>
+            <focus-ctd-cond attribute="passenger_details" operation="Equals">
+                <focus-ctd-cond-val value="Empty"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-5" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="TC5"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_status" operation="Equals">
+                <focus-ctd-cond-val value="Not_Confirmed"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-5" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
+            <requirement ID="model_req178ABDuuuu"/>
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Booking that is not confirmed is reported as not confirmed"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_status" operation="Equals">
+                <focus-ctd-cond-val value="Not_Confirmed"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-5" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Verifies that a booking which is not confirmed is reported as such to the user."/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_status" operation="Equals">
+                <focus-ctd-cond-val value="Not_Confirmed"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-5" negative="false" suppressNewLine="false" triggerType="Preconditions">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="System under test is accessible&#10;A user has submitted a booking"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_status" operation="Equals">
+                <focus-ctd-cond-val value="Not_Confirmed"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-5" negative="false" suppressNewLine="false" triggerType="Test_Data">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="booking_status=Not_Confirmed"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_status" operation="Equals">
+                <focus-ctd-cond-val value="Not_Confirmed"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-5" negative="false" suppressNewLine="false" triggerType="Test_Steps">
+            <focus-ctd-multiple-template>
+                <focus-ctd-multiple-template-testSteps>
+                    <focus-ctd-template text="Submit a ticket booking."/>
+                    <focus-ctd-template text="Observe the booking status shown to the user."/>
+                    <focus-ctd-template text="Check whether a booking confirmation is displayed."/>
+                </focus-ctd-multiple-template-testSteps>
+                <focus-ctd-multiple-template-expectedResults>
+                    <focus-ctd-template text="The booking is submitted."/>
+                    <focus-ctd-template text="The booking status shows that the booking is not confirmed."/>
+                    <focus-ctd-template text="No booking confirmation with a booking ID is displayed."/>
+                </focus-ctd-multiple-template-expectedResults>
+                <focus-ctd-multiple-template-additionalInfo/>
+            </focus-ctd-multiple-template>
+            <focus-ctd-cond attribute="booking_status" operation="Equals">
+                <focus-ctd-cond-val value="Not_Confirmed"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-6" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="TC6"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Not_Generated"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-6" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
+            <requirement ID="model_req178ABDuuuu"/>
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Booking without a generated booking ID is reported as not generated"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Not_Generated"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-6" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Verifies that when no booking ID is generated, the system reports the missing booking ID."/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Not_Generated"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-6" negative="false" suppressNewLine="false" triggerType="Preconditions">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="System under test is accessible&#10;A user has submitted a booking"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Not_Generated"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-6" negative="false" suppressNewLine="false" triggerType="Test_Data">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="booking_id=Not_Generated"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Not_Generated"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-6" negative="false" suppressNewLine="false" triggerType="Test_Steps">
+            <focus-ctd-multiple-template>
+                <focus-ctd-multiple-template-testSteps>
+                    <focus-ctd-template text="Submit a ticket booking."/>
+                    <focus-ctd-template text="Check the booking confirmation for a unique booking ID."/>
+                </focus-ctd-multiple-template-testSteps>
+                <focus-ctd-multiple-template-expectedResults>
+                    <focus-ctd-template text="The booking is submitted."/>
+                    <focus-ctd-template text="No unique booking ID is present on the booking result."/>
+                </focus-ctd-multiple-template-expectedResults>
+                <focus-ctd-multiple-template-additionalInfo/>
+            </focus-ctd-multiple-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Not_Generated"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-7" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="TC7"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="flight_availability" operation="Equals">
+                <focus-ctd-cond-val value="Available"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="passenger_details" operation="Equals">
+                <focus-ctd-cond-val value="NotEmpty"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="booking_status" operation="Equals">
+                <focus-ctd-cond-val value="Confirmed"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="View_Booking"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-7" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
+            <requirement ID="model_req178ABDuuuu"/>
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Confirmed booking with passenger details generates booking ID and can be viewed"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="flight_availability" operation="Equals">
+                <focus-ctd-cond-val value="Available"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="passenger_details" operation="Equals">
+                <focus-ctd-cond-val value="NotEmpty"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="booking_status" operation="Equals">
+                <focus-ctd-cond-val value="Confirmed"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="View_Booking"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-7" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Verifies that a booking with non-empty passenger details is confirmed with a unique booking ID and can be viewed."/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="flight_availability" operation="Equals">
+                <focus-ctd-cond-val value="Available"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="passenger_details" operation="Equals">
+                <focus-ctd-cond-val value="NotEmpty"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="booking_status" operation="Equals">
+                <focus-ctd-cond-val value="Confirmed"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="View_Booking"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-7" negative="false" suppressNewLine="false" triggerType="Preconditions">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="System under test is accessible&#10;A flight is available and has been selected&#10;User is logged in or has an active booking session"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="flight_availability" operation="Equals">
+                <focus-ctd-cond-val value="Available"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="passenger_details" operation="Equals">
+                <focus-ctd-cond-val value="NotEmpty"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="booking_status" operation="Equals">
+                <focus-ctd-cond-val value="Confirmed"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="View_Booking"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-7" negative="false" suppressNewLine="false" triggerType="Test_Data">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="flight_availability=Available&#10;passenger_details=NotEmpty&#10;booking_status=Confirmed&#10;booking_id=Generated&#10;requested_action=View_Booking"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="flight_availability" operation="Equals">
+                <focus-ctd-cond-val value="Available"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="passenger_details" operation="Equals">
+                <focus-ctd-cond-val value="NotEmpty"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="booking_status" operation="Equals">
+                <focus-ctd-cond-val value="Confirmed"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="View_Booking"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-7" negative="false" suppressNewLine="false" triggerType="Test_Steps">
+            <focus-ctd-multiple-template>
+                <focus-ctd-multiple-template-testSteps>
+                    <focus-ctd-template text="Select an available preferred flight."/>
+                    <focus-ctd-template text="Enter the passenger details."/>
+                    <focus-ctd-template text="Submit the booking securely."/>
+                    <focus-ctd-template text="Review the booking confirmation."/>
+                    <focus-ctd-template text="Open the booking from the bookings list to view it."/>
+                </focus-ctd-multiple-template-testSteps>
+                <focus-ctd-multiple-template-expectedResults>
+                    <focus-ctd-template text="The available flight is selected."/>
+                    <focus-ctd-template text="The passenger details are accepted without error."/>
+                    <focus-ctd-template text="The booking is submitted securely and the status is confirmed."/>
+                    <focus-ctd-template text="A booking confirmation with a unique booking ID is generated and displayed."/>
+                    <focus-ctd-template text="The booking details are displayed when viewed."/>
+                </focus-ctd-multiple-template-expectedResults>
+                <focus-ctd-multiple-template-additionalInfo/>
+            </focus-ctd-multiple-template>
+            <focus-ctd-cond attribute="flight_availability" operation="Equals">
+                <focus-ctd-cond-val value="Available"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="passenger_details" operation="Equals">
+                <focus-ctd-cond-val value="NotEmpty"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="booking_status" operation="Equals">
+                <focus-ctd-cond-val value="Confirmed"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="View_Booking"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-8" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="TC8"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="Modify_Booking"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-8" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
+            <requirement ID="model_req178ABDuuuu"/>
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Existing booking can be modified"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="Modify_Booking"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-8" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Verifies that a user can modify an existing booking that has a generated booking ID."/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="Modify_Booking"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-8" negative="false" suppressNewLine="false" triggerType="Preconditions">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="System under test is accessible&#10;A confirmed booking with a booking ID exists for the user"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="Modify_Booking"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-8" negative="false" suppressNewLine="false" triggerType="Test_Data">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="booking_id=Generated&#10;requested_action=Modify_Booking"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="Modify_Booking"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-8" negative="false" suppressNewLine="false" triggerType="Test_Steps">
+            <focus-ctd-multiple-template>
+                <focus-ctd-multiple-template-testSteps>
+                    <focus-ctd-template text="Navigate to the user's bookings."/>
+                    <focus-ctd-template text="Select the existing booking by its booking ID."/>
+                    <focus-ctd-template text="Choose to modify the booking and change its details."/>
+                    <focus-ctd-template text="Save the modification."/>
+                </focus-ctd-multiple-template-testSteps>
+                <focus-ctd-multiple-template-expectedResults>
+                    <focus-ctd-template text="The bookings list is displayed."/>
+                    <focus-ctd-template text="The booking is identified by its generated booking ID."/>
+                    <focus-ctd-template text="The modification form is displayed for the booking."/>
+                    <focus-ctd-template text="The booking is updated with the changes."/>
+                </focus-ctd-multiple-template-expectedResults>
+                <focus-ctd-multiple-template-additionalInfo/>
+            </focus-ctd-multiple-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="Modify_Booking"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-9" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="TC9"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="Cancel_Booking"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="cancellation_status" operation="Equals">
+                <focus-ctd-cond-val value="Cancelled"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-9" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
+            <requirement ID="model_req178ABDuuuu"/>
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Existing booking can be cancelled and shows cancelled status"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="Cancel_Booking"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="cancellation_status" operation="Equals">
+                <focus-ctd-cond-val value="Cancelled"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-9" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Verifies that a user can cancel an existing booking with a generated booking ID and that the status shows as cancelled."/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="Cancel_Booking"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="cancellation_status" operation="Equals">
+                <focus-ctd-cond-val value="Cancelled"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-9" negative="false" suppressNewLine="false" triggerType="Preconditions">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="System under test is accessible&#10;A confirmed booking with a booking ID exists for the user"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="Cancel_Booking"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="cancellation_status" operation="Equals">
+                <focus-ctd-cond-val value="Cancelled"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-9" negative="false" suppressNewLine="false" triggerType="Test_Data">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="booking_id=Generated&#10;requested_action=Cancel_Booking&#10;cancellation_status=Cancelled"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="Cancel_Booking"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="cancellation_status" operation="Equals">
+                <focus-ctd-cond-val value="Cancelled"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-9" negative="false" suppressNewLine="false" triggerType="Test_Steps">
+            <focus-ctd-multiple-template>
+                <focus-ctd-multiple-template-testSteps>
+                    <focus-ctd-template text="Navigate to the user's bookings."/>
+                    <focus-ctd-template text="Select the existing booking by its booking ID."/>
+                    <focus-ctd-template text="Choose to cancel the booking and confirm the cancellation."/>
+                    <focus-ctd-template text="Check the cancellation status of the booking."/>
+                </focus-ctd-multiple-template-testSteps>
+                <focus-ctd-multiple-template-expectedResults>
+                    <focus-ctd-template text="The bookings list is displayed."/>
+                    <focus-ctd-template text="The booking is identified by its generated booking ID."/>
+                    <focus-ctd-template text="The cancellation is accepted."/>
+                    <focus-ctd-template text="The booking cancellation status shows Cancelled."/>
+                </focus-ctd-multiple-template-expectedResults>
+                <focus-ctd-multiple-template-additionalInfo/>
+            </focus-ctd-multiple-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="Cancel_Booking"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="cancellation_status" operation="Equals">
+                <focus-ctd-cond-val value="Cancelled"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-10" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="TC10"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="Cancel_Booking"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="cancellation_status" operation="Equals">
+                <focus-ctd-cond-val value="Not_Cancelled"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-10" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
+            <requirement ID="model_req178ABDuuuu"/>
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Cancellation not performed leaves booking not cancelled"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="Cancel_Booking"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="cancellation_status" operation="Equals">
+                <focus-ctd-cond-val value="Not_Cancelled"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-10" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="Verifies that when a cancellation is not performed, the booking remains not cancelled."/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="Cancel_Booking"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="cancellation_status" operation="Equals">
+                <focus-ctd-cond-val value="Not_Cancelled"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-10" negative="false" suppressNewLine="false" triggerType="Preconditions">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="System under test is accessible&#10;A confirmed booking with a booking ID exists for the user"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="Cancel_Booking"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="cancellation_status" operation="Equals">
+                <focus-ctd-cond-val value="Not_Cancelled"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-10" negative="false" suppressNewLine="false" triggerType="Test_Data">
+            <focus-ctd-single-template>
+                <focus-ctd-template text="booking_id=Generated&#10;requested_action=Cancel_Booking&#10;cancellation_status=Not_Cancelled"/>
+            </focus-ctd-single-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="Cancel_Booking"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="cancellation_status" operation="Equals">
+                <focus-ctd-cond-val value="Not_Cancelled"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-10" negative="false" suppressNewLine="false" triggerType="Test_Steps">
+            <focus-ctd-multiple-template>
+                <focus-ctd-multiple-template-testSteps>
+                    <focus-ctd-template text="Navigate to the user's bookings."/>
+                    <focus-ctd-template text="Select the existing booking by its booking ID."/>
+                    <focus-ctd-template text="Choose to cancel the booking but do not complete the cancellation."/>
+                    <focus-ctd-template text="Check the cancellation status of the booking."/>
+                </focus-ctd-multiple-template-testSteps>
+                <focus-ctd-multiple-template-expectedResults>
+                    <focus-ctd-template text="The bookings list is displayed."/>
+                    <focus-ctd-template text="The booking is identified by its generated booking ID."/>
+                    <focus-ctd-template text="The cancellation is not completed."/>
+                    <focus-ctd-template text="The booking cancellation status shows Not_Cancelled."/>
+                </focus-ctd-multiple-template-expectedResults>
+                <focus-ctd-multiple-template-additionalInfo/>
+            </focus-ctd-multiple-template>
+            <focus-ctd-cond attribute="booking_id" operation="Equals">
+                <focus-ctd-cond-val value="Generated"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="requested_action" operation="Equals">
+                <focus-ctd-cond-val value="Cancel_Booking"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="cancellation_status" operation="Equals">
+                <focus-ctd-cond-val value="Not_Cancelled"/>
+            </focus-ctd-cond>
+        </focus-ctd-trigger>
+    </focus-ctd-decoration>
+    <deactivates/>
+    <attrs-to-delete/>
+    <pool_comments/>
+    <db-dependencies/>
+    <focus-ctd-model-sync>
+        <focus-ctd-model-sync-mult/>
+        <focus-ctd-model-sync-na/>
+    </focus-ctd-model-sync>
+</focus-model>
