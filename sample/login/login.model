@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE focus-model [
 ]>
-<!--A test2 test model covering user type, session status, button visibility, and entry point, plus 7 additional attributes.--><focus-model auxDataFilesFolder="" classifyAttributesEnabled="false" frea_ai_smart_comment="" inputOutput="false" manual="true">
-    <model-identification modelTag="@sample @3 @sample_Test2 @agentic_generated">
+<!--A banking test model covering login credentials, authentication status, failed attempts, and account status.--><focus-model auxDataFilesFolder="" classifyAttributesEnabled="false" frea_ai_smart_comment="" inputOutput="false" manual="true">
+    <model-identification modelTag="@sample @6 @sample_Banking @agentic_generated">
         <model-identification-field name="Application Name" partOfTag="true" value="sample"/>
-        <model-identification-field name="Application code version #" partOfTag="true" value="3"/>
-        <model-identification-field name="Application Function" partOfTag="true" value="sample_Test2"/>
+        <model-identification-field name="Application code version #" partOfTag="true" value="6"/>
+        <model-identification-field name="Application Function" partOfTag="true" value="sample_Banking"/>
         <model-identification-field name="Updated Reason" partOfTag="false" value="New Model"/>
         <model-identification-field name="Created By" partOfTag="false" value="dona.sebastian_agentic"/>
-        <model-identification-field name="Created Date and Time" partOfTag="false" value="21 Dec 2026 11:00:30"/>
+        <model-identification-field name="Created Date and Time" partOfTag="false" value="21 Dec 2026 11:09:12"/>
         <model-identification-field name="Updated By" partOfTag="false" value="dona.sebastian"/>
-        <model-identification-field name="Updated Date and Time" partOfTag="false" value="21 Dec 2026 11:02:16"/>
+        <model-identification-field name="Updated Date and Time" partOfTag="false" value="21 Dec 2026 11:10:01"/>
         <model-identification-field name="Application Sub Function" partOfTag="true" value="agentic_generated"/>
         <model-identification-field name="Test Stage" partOfTag="false" value=""/>
         <model-identification-field name="Criticality" partOfTag="false" value=""/>
@@ -21,164 +21,74 @@
         <model-identification-field name="Git Comments" partOfTag="false" value=""/>
         <model-identification-field name="Use attribute pool" partOfTag="false" value="false"/>
     </model-identification>
-    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="user_type" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @3 @sample_Test2 @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
-        <value name="Customer" neg-value="false" weight="0"/>
-        <value name="Loan_Officer" neg-value="false" weight="0"/>
-        <value name="Other_Role" neg-value="false" weight="0"/>
-        <requirement ID="Test-1235"/>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="login_credentials" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @6 @sample_Banking @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Registered_Email_Password" neg-value="false" weight="0"/>
+        <value name="invalid_credentials" neg-value="true" weight="0"/>
+        <requirement ID="MRM019nnnnnnnnnnnnn"/>
     </attribute>
-    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="session_status" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @3 @sample_Test2 @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
-        <value name="Signed_In" neg-value="false" weight="1"/>
-        <value name="Not_Signed_In" neg-value="true" weight="1"/>
-        <requirement ID="Test-1235"/>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="authentication_status" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @6 @sample_Banking @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Authenticated" neg-value="false" weight="0"/>
+        <value name="Not_Authenticated" neg-value="true" weight="0"/>
+        <requirement ID="MRM019nnnnnnnnnnnnn"/>
     </attribute>
-    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="button_visibility" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @3 @sample_Test2 @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
-        <value name="Visible" neg-value="false" weight="1"/>
-        <value name="Not_Visible" neg-value="false" weight="1"/>
-        <requirement ID="Test-1235"/>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="failed_attempts" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @6 @sample_Banking @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Less_Than_Five" neg-value="false" weight="0"/>
+        <value name="Five_Consecutive" neg-value="true" weight="0"/>
+        <requirement ID="MRM019nnnnnnnnnnnnn"/>
     </attribute>
-    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="entry_point" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @3 @sample_Test2 @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
-        <value name="Dashboard" neg-value="false" weight="0"/>
-        <value name="Left_Menu" neg-value="false" weight="0"/>
-        <value name="Branch_Workspace" neg-value="false" weight="0"/>
-        <requirement ID="Test-1235"/>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="account_status" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @6 @sample_Banking @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Unlocked" neg-value="false" weight="0"/>
+        <value name="Locked" neg-value="true" weight="0"/>
+        <requirement ID="MRM019nnnnnnnnnnnnn"/>
     </attribute>
-    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="draft_status" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @3 @sample_Test2 @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
-        <value name="No_Draft" neg-value="false" weight="0"/>
-        <value name="Unfinished_Draft" neg-value="false" weight="0"/>
-        <requirement ID="Test-1235"/>
-    </attribute>
-    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="startup_checks" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @3 @sample_Test2 @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
-        <value name="Run" neg-value="false" weight="0"/>
-        <value name="Skipped" neg-value="true" weight="0"/>
-        <requirement ID="Test-1235"/>
-    </attribute>
-    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="loan_request_access" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @3 @sample_Test2 @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
-        <value name="Opened_Step_1" neg-value="false" weight="0"/>
-        <value name="Redirected_To_Sign_In" neg-value="false" weight="0"/>
-        <value name="Returned_To_Step_1" neg-value="false" weight="0"/>
-        <value name="Not_Displayed" neg-value="false" weight="0"/>
-        <requirement ID="Test-1235"/>
-    </attribute>
-    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="login_status" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @3 @sample_Test2 @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
-        <value name="Signed_In" neg-value="false" weight="0"/>
-        <value name="Not_Signed_In" neg-value="true" weight="0"/>
-        <requirement ID="Test-1235"/>
-    </attribute>
-    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="requested_action" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @3 @sample_Test2 @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
-        <value name="Create_Request" neg-value="false" weight="0"/>
-        <value name="View_Request" neg-value="false" weight="0"/>
-        <requirement ID="Test-1235"/>
-    </attribute>
-    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="request_ownership" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @3 @sample_Test2 @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
-        <value name="Own_Request" neg-value="false" weight="0"/>
-        <value name="Branch_Customer_Request" neg-value="false" weight="0"/>
-        <value name="Other_Request" neg-value="true" weight="0"/>
-        <requirement ID="Test-1235"/>
-    </attribute>
-    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="access_status" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @3 @sample_Test2 @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
-        <value name="Granted" neg-value="false" weight="0"/>
-        <value name="Denied" neg-value="true" weight="0"/>
-        <requirement ID="Test-1235"/>
-    </attribute>
-    <restriction expression="!(user_type.equals(&quot;Other_Role&quot;)) || !button_visibility.equals(&quot;Visible&quot;)" group="" groupedExpression="!(user_type.equals(&quot;Other_Role&quot;)) || !button_visibility.equals(&quot;Visible&quot;)" iff="false" isActive="true" isAutoGenerated="false" name="" type="If-Then">
-        <requirement ID="Test-1235"/>
+    <restriction expression="!(login_credentials.equals(&quot;invalid_credentials&quot;)) || !authentication_status.equals(&quot;Authenticated&quot;)" group="" groupedExpression="!(login_credentials.equals(&quot;invalid_credentials&quot;)) || !authentication_status.equals(&quot;Authenticated&quot;)" iff="false" isActive="false" isAutoGenerated="false" name="" type="If-Then">
+        <requirement ID="MRM019nnnnnnnnnnnnn"/>
         <if-expr is_or="false">
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Other_Role"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="invalid_credentials"/>
             </focus-ctd-cond>
         </if-expr>
         <then-expr is_or="false">
-            <focus-ctd-cond attribute="button_visibility" operation="Doesn't Equal">
-                <focus-ctd-cond-val value="Visible"/>
+            <focus-ctd-cond attribute="authentication_status" operation="Doesn't Equal">
+                <focus-ctd-cond-val value="Authenticated"/>
             </focus-ctd-cond>
         </then-expr>
     </restriction>
-    <restriction expression="!(user_type.equals(&quot;Loan_Officer&quot;)) || (!entry_point.equals(&quot;Dashboard&quot;) &amp;&amp; !entry_point.equals(&quot;Left_Menu&quot;))" group="" groupedExpression="!(user_type.equals(&quot;Loan_Officer&quot;)) || (!entry_point.equals(&quot;Dashboard&quot;) &amp;&amp; !entry_point.equals(&quot;Left_Menu&quot;))" iff="false" isActive="true" isAutoGenerated="false" name="" type="If-Then">
-        <requirement ID="Test-1235"/>
+    <restriction expression="!(failed_attempts.equals(&quot;Five_Consecutive&quot;)) || !account_status.equals(&quot;Unlocked&quot;)" group="" groupedExpression="!(failed_attempts.equals(&quot;Five_Consecutive&quot;)) || !account_status.equals(&quot;Unlocked&quot;)" iff="false" isActive="false" isAutoGenerated="false" name="" type="If-Then">
+        <requirement ID="MRM019nnnnnnnnnnnnn"/>
         <if-expr is_or="false">
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Loan_Officer"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Five_Consecutive"/>
             </focus-ctd-cond>
         </if-expr>
         <then-expr is_or="false">
-            <focus-ctd-cond attribute="entry_point" operation="Doesn't Equal">
-                <focus-ctd-cond-val value="Dashboard"/>
-                <focus-ctd-cond-val value="Left_Menu"/>
-            </focus-ctd-cond>
-        </then-expr>
-    </restriction>
-    <restriction expression="!(session_status.equals(&quot;Not_Signed_In&quot;)) || !loan_request_access.equals(&quot;Opened_Step_1&quot;)" group="" groupedExpression="!(session_status.equals(&quot;Not_Signed_In&quot;)) || !loan_request_access.equals(&quot;Opened_Step_1&quot;)" iff="false" isActive="true" isAutoGenerated="false" name="" type="If-Then">
-        <requirement ID="Test-1235"/>
-        <if-expr is_or="false">
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Signed_In"/>
-            </focus-ctd-cond>
-        </if-expr>
-        <then-expr is_or="false">
-            <focus-ctd-cond attribute="loan_request_access" operation="Doesn't Equal">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
-            </focus-ctd-cond>
-        </then-expr>
-    </restriction>
-    <restriction expression="!(login_status.equals(&quot;Not_Signed_In&quot;)) || !access_status.equals(&quot;Granted&quot;)" group="" groupedExpression="!(login_status.equals(&quot;Not_Signed_In&quot;)) || !access_status.equals(&quot;Granted&quot;)" iff="false" isActive="false" isAutoGenerated="false" name="" type="If-Then">
-        <requirement ID="Test-1235"/>
-        <if-expr is_or="false">
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Signed_In"/>
-            </focus-ctd-cond>
-        </if-expr>
-        <then-expr is_or="false">
-            <focus-ctd-cond attribute="access_status" operation="Doesn't Equal">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-        </then-expr>
-    </restriction>
-    <restriction expression="!(request_ownership.equals(&quot;Other_Request&quot;)) || !access_status.equals(&quot;Granted&quot;)" group="" groupedExpression="!(request_ownership.equals(&quot;Other_Request&quot;)) || !access_status.equals(&quot;Granted&quot;)" iff="false" isActive="false" isAutoGenerated="false" name="" type="If-Then">
-        <requirement ID="Test-1235"/>
-        <if-expr is_or="false">
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Other_Request"/>
-            </focus-ctd-cond>
-        </if-expr>
-        <then-expr is_or="false">
-            <focus-ctd-cond attribute="access_status" operation="Doesn't Equal">
-                <focus-ctd-cond-val value="Granted"/>
+            <focus-ctd-cond attribute="account_status" operation="Doesn't Equal">
+                <focus-ctd-cond-val value="Unlocked"/>
             </focus-ctd-cond>
         </then-expr>
     </restriction>
     <negative-combination>
-        <attr-value attribute="access_status" value="Denied"/>
+        <attr-value attribute="authentication_status" value="Not_Authenticated"/>
     </negative-combination>
     <negative-combination>
-        <attr-value attribute="request_ownership" value="Other_Request"/>
+        <attr-value attribute="failed_attempts" value="Five_Consecutive"/>
     </negative-combination>
     <negative-combination>
-        <attr-value attribute="session_status" value="Not_Signed_In"/>
+        <attr-value attribute="account_status" value="Locked"/>
     </negative-combination>
     <negative-combination>
-        <attr-value attribute="startup_checks" value="Skipped"/>
-    </negative-combination>
-    <negative-combination>
-        <attr-value attribute="login_status" value="Not_Signed_In"/>
+        <attr-value attribute="login_credentials" value="invalid_credentials"/>
     </negative-combination>
     <requirements-collection>
-        <requirement-node Ambiguity="" Complexity="Simple" DocumentName="" Keywords="" Ranking="2147483647" RequirementDescription="" RequirementId="Test-1235" Restrictions=""/>
+        <requirement-node Ambiguity="" Complexity="Simple" DocumentName="" Keywords="" Ranking="2147483647" RequirementDescription="" RequirementId="MRM019nnnnnnnnnnnnn" Restrictions=""/>
     </requirements-collection>
     <coverage-reqs-sets defaultCoverageRequirementsSet="Default">
         <coverage-reqs-set description="" name="Default">
             <coverage-req>
-                <attribute name="user_type"/>
-                <attribute name="session_status"/>
-                <attribute name="button_visibility"/>
-                <attribute name="entry_point"/>
-                <attribute name="draft_status"/>
-                <attribute name="startup_checks"/>
-                <attribute name="loan_request_access"/>
-                <attribute name="login_status"/>
-                <attribute name="requested_action"/>
-                <attribute name="request_ownership"/>
-                <attribute name="access_status"/>
+                <attribute name="login_credentials"/>
+                <attribute name="authentication_status"/>
+                <attribute name="failed_attempts"/>
+                <attribute name="account_status"/>
                 <coverage-goal coverage-goal-val="1"/>
             </coverage-req>
         </coverage-reqs-set>
@@ -188,31 +98,25 @@
             <coverage-req>
                 <coverage-goal coverage-goal-val="1"/>
                 <negative-attribute-combination>
-                    <attribute name="access_status"/>
+                    <attribute name="authentication_status"/>
                 </negative-attribute-combination>
             </coverage-req>
             <coverage-req>
                 <coverage-goal coverage-goal-val="1"/>
                 <negative-attribute-combination>
-                    <attribute name="request_ownership"/>
+                    <attribute name="failed_attempts"/>
                 </negative-attribute-combination>
             </coverage-req>
             <coverage-req>
                 <coverage-goal coverage-goal-val="1"/>
                 <negative-attribute-combination>
-                    <attribute name="session_status"/>
+                    <attribute name="account_status"/>
                 </negative-attribute-combination>
             </coverage-req>
             <coverage-req>
                 <coverage-goal coverage-goal-val="1"/>
                 <negative-attribute-combination>
-                    <attribute name="startup_checks"/>
-                </negative-attribute-combination>
-            </coverage-req>
-            <coverage-req>
-                <coverage-goal coverage-goal-val="1"/>
-                <negative-attribute-combination>
-                    <attribute name="login_status"/>
+                    <attribute name="login_credentials"/>
                 </negative-attribute-combination>
             </coverage-req>
         </coverage-reqs-set>
@@ -225,1880 +129,487 @@
             <focus-ctd-single-template>
                 <focus-ctd-template text="TC1"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Less_Than_Five"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Unlocked"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="No_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="startup_checks" operation="Equals">
-                <focus-ctd-cond-val value="Run"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
+            <focus-ctd-cond attribute="authentication_status" operation="Equals">
+                <focus-ctd-cond-val value="Authenticated"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-1" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
-            <requirement ID="Test-1235"/>
+            <requirement ID="MRM019nnnnnnnnnnnnn"/>
             <focus-ctd-single-template>
-                <focus-ctd-template text="Customer dashboard button opens loan request step 1 with no draft"/>
+                <focus-ctd-template text="Successful login with registered email and password grants access"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Less_Than_Five"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Unlocked"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="No_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="startup_checks" operation="Equals">
-                <focus-ctd-cond-val value="Run"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
+            <focus-ctd-cond attribute="authentication_status" operation="Equals">
+                <focus-ctd-cond-val value="Authenticated"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-1" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
             <focus-ctd-single-template>
-                <focus-ctd-template text="Verifies that a signed-in Customer with no draft sees the Apply for Personal Loan button on the dashboard and it opens the loan request on step 1."/>
+                <focus-ctd-template text="Verifies that a registered user with valid credentials, fewer than five failed attempts, and an unlocked account is authenticated and granted access."/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Less_Than_Five"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Unlocked"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="No_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="startup_checks" operation="Equals">
-                <focus-ctd-cond-val value="Run"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
+            <focus-ctd-cond attribute="authentication_status" operation="Equals">
+                <focus-ctd-cond-val value="Authenticated"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-1" negative="false" suppressNewLine="false" triggerType="Preconditions">
             <focus-ctd-single-template>
-                <focus-ctd-template text="Customer account is signed in&#10;Customer has no unfinished Draft&#10;Customer is on the dashboard"/>
+                <focus-ctd-template text="A registered user account exists with a known email address and password&#10;The user has fewer than five consecutive unsuccessful login attempts&#10;The user account is unlocked"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Less_Than_Five"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Unlocked"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="No_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="startup_checks" operation="Equals">
-                <focus-ctd-cond-val value="Run"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
+            <focus-ctd-cond attribute="authentication_status" operation="Equals">
+                <focus-ctd-cond-val value="Authenticated"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-1" negative="false" suppressNewLine="false" triggerType="Test_Data">
             <focus-ctd-single-template>
-                <focus-ctd-template text="user_type=Customer&#10;session_status=Signed_In&#10;button_visibility=Visible&#10;entry_point=Dashboard&#10;draft_status=No_Draft&#10;startup_checks=Run&#10;loan_request_access=Opened_Step_1"/>
+                <focus-ctd-template text="login_credentials=Registered_Email_Password&#10;failed_attempts=Less_Than_Five&#10;account_status=Unlocked&#10;authentication_status=Authenticated"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Less_Than_Five"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Unlocked"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="No_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="startup_checks" operation="Equals">
-                <focus-ctd-cond-val value="Run"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
+            <focus-ctd-cond attribute="authentication_status" operation="Equals">
+                <focus-ctd-cond-val value="Authenticated"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-1" negative="false" suppressNewLine="false" triggerType="Test_Steps">
             <focus-ctd-multiple-template>
                 <focus-ctd-multiple-template-testSteps>
-                    <focus-ctd-template text="Sign in as a Customer with no unfinished Draft and open the dashboard."/>
-                    <focus-ctd-template text="Check that the Apply for Personal Loan button is shown on the dashboard."/>
-                    <focus-ctd-template text="Select the Apply for Personal Loan button on the dashboard."/>
-                    <focus-ctd-template text="Verify that the loan request opens on step 1."/>
+                    <focus-ctd-template text="Open the system login function"/>
+                    <focus-ctd-template text="Enter the registered email address and the matching password for the registered user"/>
+                    <focus-ctd-template text="Submit the login credentials"/>
+                    <focus-ctd-template text="Verify the credentials are validated against the stored user information and access is granted"/>
                 </focus-ctd-multiple-template-testSteps>
                 <focus-ctd-multiple-template-expectedResults>
-                    <focus-ctd-template text="The dashboard loads for the signed-in Customer."/>
-                    <focus-ctd-template text="The Apply for Personal Loan button is visible on the dashboard."/>
-                    <focus-ctd-template text="The start-up checks run and the request is accepted."/>
-                    <focus-ctd-template text="The loan request opens on step 1."/>
+                    <focus-ctd-template text="The login form accepts the registered email address and password"/>
+                    <focus-ctd-template text="The system receives the login submission"/>
+                    <focus-ctd-template text="The system validates the credentials as valid, grants access, and the user is authenticated"/>
+                    <focus-ctd-template text="The step completes as expected."/>
                 </focus-ctd-multiple-template-expectedResults>
                 <focus-ctd-multiple-template-additionalInfo/>
             </focus-ctd-multiple-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Less_Than_Five"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Unlocked"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="No_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="startup_checks" operation="Equals">
-                <focus-ctd-cond-val value="Run"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
+            <focus-ctd-cond attribute="authentication_status" operation="Equals">
+                <focus-ctd-cond-val value="Authenticated"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-2" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
             <focus-ctd-single-template>
                 <focus-ctd-template text="TC2"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="invalid_credentials"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Less_Than_Five"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Left_Menu"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="No_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Unlocked"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-2" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
-            <requirement ID="Test-1235"/>
+            <requirement ID="MRM019nnnnnnnnnnnnn"/>
             <focus-ctd-single-template>
-                <focus-ctd-template text="Customer left menu button opens loan request step 1"/>
+                <focus-ctd-template text="Invalid credentials display error and deny access below lock threshold"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="invalid_credentials"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Less_Than_Five"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Left_Menu"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="No_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Unlocked"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-2" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
             <focus-ctd-single-template>
-                <focus-ctd-template text="Verifies that a signed-in Customer can open the loan request on step 1 from the left menu button."/>
+                <focus-ctd-template text="Verifies that invalid login credentials are rejected with an error message, access is not granted, and the account remains unlocked when fewer than five attempts have failed."/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="invalid_credentials"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Less_Than_Five"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Left_Menu"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="No_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Unlocked"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-2" negative="false" suppressNewLine="false" triggerType="Preconditions">
             <focus-ctd-single-template>
-                <focus-ctd-template text="Customer account is signed in&#10;Customer has no unfinished Draft"/>
+                <focus-ctd-template text="A registered user account exists in the system&#10;The user has fewer than five consecutive unsuccessful login attempts&#10;The user account is unlocked"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="invalid_credentials"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Less_Than_Five"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Left_Menu"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="No_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Unlocked"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-2" negative="false" suppressNewLine="false" triggerType="Test_Data">
             <focus-ctd-single-template>
-                <focus-ctd-template text="user_type=Customer&#10;session_status=Signed_In&#10;button_visibility=Visible&#10;entry_point=Left_Menu&#10;draft_status=No_Draft&#10;loan_request_access=Opened_Step_1"/>
+                <focus-ctd-template text="login_credentials=invalid_credentials&#10;failed_attempts=Less_Than_Five&#10;account_status=Unlocked"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="invalid_credentials"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Less_Than_Five"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Left_Menu"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="No_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Unlocked"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-2" negative="false" suppressNewLine="false" triggerType="Test_Steps">
             <focus-ctd-multiple-template>
                 <focus-ctd-multiple-template-testSteps>
-                    <focus-ctd-template text="Sign in as a Customer with no unfinished Draft."/>
-                    <focus-ctd-template text="Open the left menu and check the Apply for Personal Loan button."/>
-                    <focus-ctd-template text="Select the Apply for Personal Loan button in the left menu."/>
-                    <focus-ctd-template text="Verify that the loan request opens on step 1."/>
+                    <focus-ctd-template text="Open the system login function"/>
+                    <focus-ctd-template text="Enter an email address and password that do not match any registered user's stored credentials"/>
+                    <focus-ctd-template text="Submit the login credentials"/>
+                    <focus-ctd-template text="Verify the error message and that access is not granted"/>
+                    <focus-ctd-template text="Verify the account is not locked after this unsuccessful attempt"/>
                 </focus-ctd-multiple-template-testSteps>
                 <focus-ctd-multiple-template-expectedResults>
-                    <focus-ctd-template text="The Customer is signed in."/>
-                    <focus-ctd-template text="The Apply for Personal Loan button is visible in the left menu with the same label as on the dashboard."/>
-                    <focus-ctd-template text="The loan request is opened."/>
-                    <focus-ctd-template text="The loan request opens on step 1."/>
+                    <focus-ctd-template text="The login form accepts the entered email address and password"/>
+                    <focus-ctd-template text="The system receives the login submission"/>
+                    <focus-ctd-template text="The step completes as expected."/>
+                    <focus-ctd-template text="The user is not authenticated and access is not granted"/>
+                    <focus-ctd-template text="The account status remains Unlocked"/>
                 </focus-ctd-multiple-template-expectedResults>
                 <focus-ctd-multiple-template-additionalInfo/>
             </focus-ctd-multiple-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="invalid_credentials"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Less_Than_Five"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Left_Menu"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="No_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Unlocked"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-3" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
             <focus-ctd-single-template>
                 <focus-ctd-template text="TC3"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Less_Than_Five"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Unlocked"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="Unfinished_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="startup_checks" operation="Equals">
-                <focus-ctd-cond-val value="Run"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
+            <focus-ctd-cond attribute="authentication_status" operation="Equals">
+                <focus-ctd-cond-val value="Not_Authenticated"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-3" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
-            <requirement ID="Test-1235"/>
+            <requirement ID="MRM019nnnnnnnnnnnnn"/>
             <focus-ctd-single-template>
-                <focus-ctd-template text="Customer with unfinished draft still runs start-up checks"/>
+                <focus-ctd-template text="Valid credentials with Not_Authenticated outcome deny access"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Less_Than_Five"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Unlocked"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="Unfinished_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="startup_checks" operation="Equals">
-                <focus-ctd-cond-val value="Run"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
+            <focus-ctd-cond attribute="authentication_status" operation="Equals">
+                <focus-ctd-cond-val value="Not_Authenticated"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-3" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
             <focus-ctd-single-template>
-                <focus-ctd-template text="Verifies that when the Customer has an unfinished Draft the dashboard button still runs the LOANREQ-002 start-up checks before the loan request opens."/>
+                <focus-ctd-template text="Verifies that when the system does not authenticate a user with valid registered credentials, access is not granted and the account remains unlocked below the lock threshold."/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Less_Than_Five"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Unlocked"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="Unfinished_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="startup_checks" operation="Equals">
-                <focus-ctd-cond-val value="Run"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
+            <focus-ctd-cond attribute="authentication_status" operation="Equals">
+                <focus-ctd-cond-val value="Not_Authenticated"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-3" negative="false" suppressNewLine="false" triggerType="Preconditions">
             <focus-ctd-single-template>
-                <focus-ctd-template text="Customer account is signed in&#10;Customer has an unfinished Draft"/>
+                <focus-ctd-template text="A registered user account exists with a known email address and password&#10;The user has fewer than five consecutive unsuccessful login attempts&#10;The user account is unlocked"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Less_Than_Five"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Unlocked"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="Unfinished_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="startup_checks" operation="Equals">
-                <focus-ctd-cond-val value="Run"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
+            <focus-ctd-cond attribute="authentication_status" operation="Equals">
+                <focus-ctd-cond-val value="Not_Authenticated"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-3" negative="false" suppressNewLine="false" triggerType="Test_Data">
             <focus-ctd-single-template>
-                <focus-ctd-template text="user_type=Customer&#10;session_status=Signed_In&#10;button_visibility=Visible&#10;entry_point=Dashboard&#10;draft_status=Unfinished_Draft&#10;startup_checks=Run&#10;loan_request_access=Opened_Step_1"/>
+                <focus-ctd-template text="login_credentials=Registered_Email_Password&#10;failed_attempts=Less_Than_Five&#10;account_status=Unlocked&#10;authentication_status=Not_Authenticated"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Less_Than_Five"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Unlocked"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="Unfinished_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="startup_checks" operation="Equals">
-                <focus-ctd-cond-val value="Run"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
+            <focus-ctd-cond attribute="authentication_status" operation="Equals">
+                <focus-ctd-cond-val value="Not_Authenticated"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-3" negative="false" suppressNewLine="false" triggerType="Test_Steps">
             <focus-ctd-multiple-template>
                 <focus-ctd-multiple-template-testSteps>
-                    <focus-ctd-template text="Sign in as a Customer who has an unfinished Draft."/>
-                    <focus-ctd-template text="Select the Apply for Personal Loan button on the dashboard."/>
-                    <focus-ctd-template text="Verify that the start-up checks of LOANREQ-002 run before the loan request opens."/>
-                    <focus-ctd-template text="Verify the loan request opens on step 1 after the checks."/>
+                    <focus-ctd-template text="Open the system login function"/>
+                    <focus-ctd-template text="Enter the registered email address and the matching password"/>
+                    <focus-ctd-template text="Submit the login credentials"/>
+                    <focus-ctd-template text="Verify the authentication result and that access is not granted"/>
                 </focus-ctd-multiple-template-testSteps>
                 <focus-ctd-multiple-template-expectedResults>
-                    <focus-ctd-template text="The Customer is signed in and the Apply for Personal Loan button is visible."/>
-                    <focus-ctd-template text="The button starts the request flow."/>
-                    <focus-ctd-template text="The start-up checks run and are not skipped."/>
-                    <focus-ctd-template text="The loan request opens on step 1."/>
+                    <focus-ctd-template text="The login form accepts the registered email address and password"/>
+                    <focus-ctd-template text="The system receives the login submission"/>
+                    <focus-ctd-template text="The user is not authenticated and access is not granted; access is granted only when valid credentials are provided and validated"/>
+                    <focus-ctd-template text="The step completes as expected."/>
                 </focus-ctd-multiple-template-expectedResults>
                 <focus-ctd-multiple-template-additionalInfo/>
             </focus-ctd-multiple-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Less_Than_Five"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Unlocked"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="Unfinished_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="startup_checks" operation="Equals">
-                <focus-ctd-cond-val value="Run"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
+            <focus-ctd-cond attribute="authentication_status" operation="Equals">
+                <focus-ctd-cond-val value="Not_Authenticated"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-4" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
             <focus-ctd-single-template>
                 <focus-ctd-template text="TC4"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="Unfinished_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="startup_checks" operation="Equals">
-                <focus-ctd-cond-val value="Skipped"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Five_Consecutive"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-4" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
-            <requirement ID="Test-1235"/>
+            <requirement ID="MRM019nnnnnnnnnnnnn"/>
             <focus-ctd-single-template>
-                <focus-ctd-template text="Negative: Unfinished draft button skips start-up checks"/>
+                <focus-ctd-template text="Five consecutive failed attempts lock the account"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="Unfinished_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="startup_checks" operation="Equals">
-                <focus-ctd-cond-val value="Skipped"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Five_Consecutive"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-4" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
             <focus-ctd-single-template>
-                <focus-ctd-template text="Verifies that the dashboard button does not skip the LOANREQ-002 start-up checks when the Customer has an unfinished Draft."/>
+                <focus-ctd-template text="Verifies that after five consecutive unsuccessful login attempts the account is temporarily locked and the user is denied access."/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="Unfinished_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="startup_checks" operation="Equals">
-                <focus-ctd-cond-val value="Skipped"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Five_Consecutive"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-4" negative="false" suppressNewLine="false" triggerType="Preconditions">
             <focus-ctd-single-template>
-                <focus-ctd-template text="Customer account is signed in&#10;Customer has an unfinished Draft"/>
+                <focus-ctd-template text="A registered user account exists with a known email address and password&#10;The user has made five consecutive unsuccessful login attempts with invalid credentials&#10;The user account was unlocked before the unsuccessful attempts"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="Unfinished_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="startup_checks" operation="Equals">
-                <focus-ctd-cond-val value="Skipped"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Five_Consecutive"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-4" negative="false" suppressNewLine="false" triggerType="Test_Data">
             <focus-ctd-single-template>
-                <focus-ctd-template text="user_type=Customer&#10;session_status=Signed_In&#10;button_visibility=Visible&#10;entry_point=Dashboard&#10;draft_status=Unfinished_Draft&#10;startup_checks=Skipped"/>
+                <focus-ctd-template text="login_credentials=Registered_Email_Password&#10;failed_attempts=Five_Consecutive"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="Unfinished_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="startup_checks" operation="Equals">
-                <focus-ctd-cond-val value="Skipped"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Five_Consecutive"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-4" negative="false" suppressNewLine="false" triggerType="Test_Steps">
             <focus-ctd-multiple-template>
                 <focus-ctd-multiple-template-testSteps>
-                    <focus-ctd-template text="Sign in as a Customer who has an unfinished Draft."/>
-                    <focus-ctd-template text="Select the Apply for Personal Loan button on the dashboard."/>
-                    <focus-ctd-template text="Verify that the start-up checks are not skipped and the loan request does not open without them."/>
+                    <focus-ctd-template text="Open the system login function"/>
+                    <focus-ctd-template text="Enter the registered email address and the matching password after the fifth consecutive unsuccessful login attempt"/>
+                    <focus-ctd-template text="Submit the login credentials"/>
+                    <focus-ctd-template text="Verify the account is temporarily locked and access is not granted"/>
                 </focus-ctd-multiple-template-testSteps>
                 <focus-ctd-multiple-template-expectedResults>
-                    <focus-ctd-template text="The Customer is signed in and the Apply for Personal Loan button is visible."/>
-                    <focus-ctd-template text="The button is selected."/>
-                    <focus-ctd-template text="The start-up checks are executed and the bypass is rejected; the loan request is not opened without them."/>
+                    <focus-ctd-template text="The login form accepts the registered email address and password"/>
+                    <focus-ctd-template text="The system receives the login submission"/>
+                    <focus-ctd-template text="The account is temporarily locked after five consecutive unsuccessful login attempts and access is not granted; the account status is Locked"/>
+                    <focus-ctd-template text="The step completes as expected."/>
                 </focus-ctd-multiple-template-expectedResults>
                 <focus-ctd-multiple-template-additionalInfo/>
             </focus-ctd-multiple-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="draft_status" operation="Equals">
-                <focus-ctd-cond-val value="Unfinished_Draft"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="startup_checks" operation="Equals">
-                <focus-ctd-cond-val value="Skipped"/>
+            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
+                <focus-ctd-cond-val value="Five_Consecutive"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-5" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
             <focus-ctd-single-template>
                 <focus-ctd-template text="TC5"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Redirected_To_Sign_In"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Locked"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-5" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
-            <requirement ID="Test-1235"/>
+            <requirement ID="MRM019nnnnnnnnnnnnn"/>
             <focus-ctd-single-template>
-                <focus-ctd-template text="Negative: user without session is redirected and cannot see form"/>
+                <focus-ctd-template text="Locked account denies login with valid credentials"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Redirected_To_Sign_In"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Locked"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-5" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
             <focus-ctd-single-template>
-                <focus-ctd-template text="Verifies that a user who is not signed in is sent to the sign-in page and cannot see the loan request form."/>
+                <focus-ctd-template text="Verifies that a temporarily locked account does not grant access even when the registered email address and password are entered."/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Redirected_To_Sign_In"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Locked"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-5" negative="false" suppressNewLine="false" triggerType="Preconditions">
             <focus-ctd-single-template>
-                <focus-ctd-template text="No active session exists&#10;User is on the dashboard entry point"/>
+                <focus-ctd-template text="A registered user account exists with a known email address and password&#10;The user account is temporarily locked after five consecutive unsuccessful login attempts"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Redirected_To_Sign_In"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Locked"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-5" negative="false" suppressNewLine="false" triggerType="Test_Data">
             <focus-ctd-single-template>
-                <focus-ctd-template text="user_type=Customer&#10;session_status=Not_Signed_In&#10;entry_point=Dashboard&#10;loan_request_access=Redirected_To_Sign_In"/>
+                <focus-ctd-template text="login_credentials=Registered_Email_Password&#10;account_status=Locked"/>
             </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
             </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Redirected_To_Sign_In"/>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Locked"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
         <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-5" negative="false" suppressNewLine="false" triggerType="Test_Steps">
             <focus-ctd-multiple-template>
                 <focus-ctd-multiple-template-testSteps>
-                    <focus-ctd-template text="Open the application without a session."/>
-                    <focus-ctd-template text="Select the Apply for Personal Loan entry point."/>
-                    <focus-ctd-template text="Verify the user is sent to the sign-in page and the loan request form is not shown."/>
+                    <focus-ctd-template text="Open the system login function"/>
+                    <focus-ctd-template text="Enter the registered email address and the matching password"/>
+                    <focus-ctd-template text="Submit the login credentials"/>
+                    <focus-ctd-template text="Verify that access is not granted while the account is locked"/>
                 </focus-ctd-multiple-template-testSteps>
                 <focus-ctd-multiple-template-expectedResults>
-                    <focus-ctd-template text="No session is active."/>
-                    <focus-ctd-template text="The entry point is selected."/>
-                    <focus-ctd-template text="The user is redirected to the sign-in page and the loan request form is not displayed."/>
-                </focus-ctd-multiple-template-expectedResults>
-                <focus-ctd-multiple-template-additionalInfo/>
-            </focus-ctd-multiple-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Redirected_To_Sign_In"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-6" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="TC6"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Returned_To_Step_1"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-6" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
-            <requirement ID="Test-1235"/>
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Signed-in user returned to step 1 after redirect to sign-in"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Returned_To_Step_1"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-6" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Verifies that a user who signs in after being redirected lands on step 1 of the loan request."/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Returned_To_Step_1"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-6" negative="false" suppressNewLine="false" triggerType="Preconditions">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="User was redirected to the sign-in page from the loan request entry point&#10;User is a Customer"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Returned_To_Step_1"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-6" negative="false" suppressNewLine="false" triggerType="Test_Data">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="user_type=Customer&#10;login_status=Signed_In&#10;entry_point=Dashboard&#10;loan_request_access=Returned_To_Step_1"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Returned_To_Step_1"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-6" negative="false" suppressNewLine="false" triggerType="Test_Steps">
-            <focus-ctd-multiple-template>
-                <focus-ctd-multiple-template-testSteps>
-                    <focus-ctd-template text="Sign in from the sign-in page after the redirect."/>
-                    <focus-ctd-template text="Verify the user is returned to the loan request."/>
-                    <focus-ctd-template text="Verify the loan request shows step 1."/>
-                </focus-ctd-multiple-template-testSteps>
-                <focus-ctd-multiple-template-expectedResults>
-                    <focus-ctd-template text="The sign-in is successful."/>
-                    <focus-ctd-template text="The user is returned to the loan request."/>
-                    <focus-ctd-template text="The loan request lands on step 1."/>
-                </focus-ctd-multiple-template-expectedResults>
-                <focus-ctd-multiple-template-additionalInfo/>
-            </focus-ctd-multiple-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Dashboard"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Returned_To_Step_1"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-7" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="TC7"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Redirected_To_Sign_In"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-7" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
-            <requirement ID="Test-1235"/>
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Negative: sign-in not completed blocks loan request access"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Redirected_To_Sign_In"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-7" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Verifies that a login attempt that is not signed in does not give access to the loan request form."/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Redirected_To_Sign_In"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-7" negative="false" suppressNewLine="false" triggerType="Preconditions">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="User was redirected to the sign-in page&#10;User has not completed sign-in"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Redirected_To_Sign_In"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-7" negative="false" suppressNewLine="false" triggerType="Test_Data">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="login_status=Not_Signed_In&#10;loan_request_access=Redirected_To_Sign_In"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Redirected_To_Sign_In"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-7" negative="false" suppressNewLine="false" triggerType="Test_Steps">
-            <focus-ctd-multiple-template>
-                <focus-ctd-multiple-template-testSteps>
-                    <focus-ctd-template text="Open the loan request entry point without signing in."/>
-                    <focus-ctd-template text="Stop at the sign-in page without completing sign-in."/>
-                    <focus-ctd-template text="Verify the loan request form is not displayed."/>
-                </focus-ctd-multiple-template-testSteps>
-                <focus-ctd-multiple-template-expectedResults>
-                    <focus-ctd-template text="The user is redirected to the sign-in page."/>
-                    <focus-ctd-template text="Sign-in is not completed."/>
-                    <focus-ctd-template text="The loan request form is not displayed."/>
-                </focus-ctd-multiple-template-expectedResults>
-                <focus-ctd-multiple-template-additionalInfo/>
-            </focus-ctd-multiple-template>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Redirected_To_Sign_In"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-8" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="TC8"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Other_Role"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Not_Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Not_Displayed"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-8" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
-            <requirement ID="Test-1235"/>
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Other role does not see the Apply button"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Other_Role"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Not_Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Not_Displayed"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-8" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Verifies that users with a role other than Customer or Loan Officer do not see the Apply for Personal Loan button."/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Other_Role"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Not_Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Not_Displayed"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-8" negative="false" suppressNewLine="false" triggerType="Preconditions">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="User with an Other_Role role is signed in"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Other_Role"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Not_Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Not_Displayed"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-8" negative="false" suppressNewLine="false" triggerType="Test_Data">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="user_type=Other_Role&#10;session_status=Signed_In&#10;button_visibility=Not_Visible&#10;loan_request_access=Not_Displayed"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Other_Role"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Not_Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Not_Displayed"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-8" negative="false" suppressNewLine="false" triggerType="Test_Steps">
-            <focus-ctd-multiple-template>
-                <focus-ctd-multiple-template-testSteps>
-                    <focus-ctd-template text="Sign in as a user with a role other than Customer or Loan Officer."/>
-                    <focus-ctd-template text="Open the dashboard and the left menu."/>
-                    <focus-ctd-template text="Verify the Apply for Personal Loan button is not shown."/>
-                </focus-ctd-multiple-template-testSteps>
-                <focus-ctd-multiple-template-expectedResults>
-                    <focus-ctd-template text="The user is signed in."/>
-                    <focus-ctd-template text="The dashboard and left menu are shown without the button."/>
-                    <focus-ctd-template text="The Apply for Personal Loan button is not displayed and the loan request is not displayed."/>
-                </focus-ctd-multiple-template-expectedResults>
-                <focus-ctd-multiple-template-additionalInfo/>
-            </focus-ctd-multiple-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Other_Role"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Not_Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Not_Displayed"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-9" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="TC9"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Loan_Officer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Workspace"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="Create_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Customer_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-9" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
-            <requirement ID="Test-1235"/>
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Loan Officer opens loan request from Branch workspace"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Loan_Officer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Workspace"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="Create_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Customer_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-9" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Verifies that a Loan Officer sees the Apply for Personal Loan button only in the Branch workspace and it opens step 1."/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Loan_Officer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Workspace"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="Create_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Customer_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-9" negative="false" suppressNewLine="false" triggerType="Preconditions">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Loan Officer account is signed in&#10;Loan Officer is in the Branch workspace"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Loan_Officer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Workspace"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="Create_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Customer_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-9" negative="false" suppressNewLine="false" triggerType="Test_Data">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="user_type=Loan_Officer&#10;session_status=Signed_In&#10;button_visibility=Visible&#10;entry_point=Branch_Workspace&#10;requested_action=Create_Request&#10;request_ownership=Branch_Customer_Request&#10;access_status=Granted&#10;loan_request_access=Opened_Step_1"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Loan_Officer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Workspace"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="Create_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Customer_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-9" negative="false" suppressNewLine="false" triggerType="Test_Steps">
-            <focus-ctd-multiple-template>
-                <focus-ctd-multiple-template-testSteps>
-                    <focus-ctd-template text="Sign in as a Loan Officer and open the Branch workspace."/>
-                    <focus-ctd-template text="Verify the Apply for Personal Loan button is shown in the Branch workspace."/>
-                    <focus-ctd-template text="Select the button for a customer at the branch."/>
-                    <focus-ctd-template text="Verify the loan request opens on step 1 for that branch customer."/>
-                </focus-ctd-multiple-template-testSteps>
-                <focus-ctd-multiple-template-expectedResults>
-                    <focus-ctd-template text="The Loan Officer is signed in."/>
-                    <focus-ctd-template text="The button is visible only in the Branch workspace."/>
-                    <focus-ctd-template text="The request is created for a customer at the branch."/>
-                    <focus-ctd-template text="The loan request opens on step 1."/>
-                </focus-ctd-multiple-template-expectedResults>
-                <focus-ctd-multiple-template-additionalInfo/>
-            </focus-ctd-multiple-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Loan_Officer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="button_visibility" operation="Equals">
-                <focus-ctd-cond-val value="Visible"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Workspace"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="Create_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Customer_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="loan_request_access" operation="Equals">
-                <focus-ctd-cond-val value="Opened_Step_1"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-10" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="TC10"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Loan_Officer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Workspace"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Customer_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-10" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
-            <requirement ID="Test-1235"/>
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Loan Officer views a request for a branch customer"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Loan_Officer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Workspace"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Customer_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-10" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Verifies that a Loan Officer can view a request for a customer at the officer's branch."/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Loan_Officer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Workspace"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Customer_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-10" negative="false" suppressNewLine="false" triggerType="Preconditions">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Loan Officer account is signed in&#10;A request exists for a customer at the Loan Officer's branch"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Loan_Officer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Workspace"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Customer_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-10" negative="false" suppressNewLine="false" triggerType="Test_Data">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="user_type=Loan_Officer&#10;login_status=Signed_In&#10;entry_point=Branch_Workspace&#10;requested_action=View_Request&#10;request_ownership=Branch_Customer_Request&#10;access_status=Granted"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Loan_Officer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Workspace"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Customer_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-10" negative="false" suppressNewLine="false" triggerType="Test_Steps">
-            <focus-ctd-multiple-template>
-                <focus-ctd-multiple-template-testSteps>
-                    <focus-ctd-template text="Sign in as a Loan Officer and open the Branch workspace."/>
-                    <focus-ctd-template text="Open a request for a customer at the officer's branch."/>
-                    <focus-ctd-template text="Verify the request is displayed."/>
-                </focus-ctd-multiple-template-testSteps>
-                <focus-ctd-multiple-template-expectedResults>
-                    <focus-ctd-template text="The Loan Officer is signed in."/>
-                    <focus-ctd-template text="The request opens."/>
-                    <focus-ctd-template text="Access is granted and the request is shown."/>
-                </focus-ctd-multiple-template-expectedResults>
-                <focus-ctd-multiple-template-additionalInfo/>
-            </focus-ctd-multiple-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Loan_Officer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="entry_point" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Workspace"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Branch_Customer_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-11" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="TC11"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="Create_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Own_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-11" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
-            <requirement ID="Test-1235"/>
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Customer creates own loan request"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="Create_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Own_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-11" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Verifies that a signed-in Customer can create a loan request of their own."/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="Create_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Own_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-11" negative="false" suppressNewLine="false" triggerType="Preconditions">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Customer account is signed in"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="Create_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Own_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-11" negative="false" suppressNewLine="false" triggerType="Test_Data">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="user_type=Customer&#10;login_status=Signed_In&#10;requested_action=Create_Request&#10;request_ownership=Own_Request&#10;access_status=Granted"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="Create_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Own_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-11" negative="false" suppressNewLine="false" triggerType="Test_Steps">
-            <focus-ctd-multiple-template>
-                <focus-ctd-multiple-template-testSteps>
-                    <focus-ctd-template text="Sign in as a Customer."/>
-                    <focus-ctd-template text="Select the Apply for Personal Loan button."/>
-                    <focus-ctd-template text="Create the loan request."/>
-                    <focus-ctd-template text="Verify the request is saved as the Customer's own request."/>
-                </focus-ctd-multiple-template-testSteps>
-                <focus-ctd-multiple-template-expectedResults>
-                    <focus-ctd-template text="The Customer is signed in."/>
-                    <focus-ctd-template text="The loan request opens."/>
-                    <focus-ctd-template text="The request is created and access is granted."/>
+                    <focus-ctd-template text="The login form accepts the registered email address and password"/>
+                    <focus-ctd-template text="The system receives the login submission"/>
+                    <focus-ctd-template text="; the user is not authenticated and access is not granted while the account is Locked"/>
                     <focus-ctd-template text="The step completes as expected."/>
                 </focus-ctd-multiple-template-expectedResults>
                 <focus-ctd-multiple-template-additionalInfo/>
             </focus-ctd-multiple-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="Create_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Own_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-12" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="TC12"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Own_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-12" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
-            <requirement ID="Test-1235"/>
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Customer views own loan request"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Own_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-12" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Verifies that a signed-in Customer can view a loan request of their own."/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Own_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-12" negative="false" suppressNewLine="false" triggerType="Preconditions">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Customer account is signed in&#10;Customer has an existing loan request"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Own_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-12" negative="false" suppressNewLine="false" triggerType="Test_Data">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="user_type=Customer&#10;login_status=Signed_In&#10;requested_action=View_Request&#10;request_ownership=Own_Request&#10;access_status=Granted"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Own_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-12" negative="false" suppressNewLine="false" triggerType="Test_Steps">
-            <focus-ctd-multiple-template>
-                <focus-ctd-multiple-template-testSteps>
-                    <focus-ctd-template text="Sign in as a Customer."/>
-                    <focus-ctd-template text="Open the Customer's own loan request."/>
-                    <focus-ctd-template text="Verify the request is displayed."/>
-                </focus-ctd-multiple-template-testSteps>
-                <focus-ctd-multiple-template-expectedResults>
-                    <focus-ctd-template text="The Customer is signed in."/>
-                    <focus-ctd-template text="The request opens."/>
-                    <focus-ctd-template text="Access is granted and the request is displayed."/>
-                </focus-ctd-multiple-template-expectedResults>
-                <focus-ctd-multiple-template-additionalInfo/>
-            </focus-ctd-multiple-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Own_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Granted"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-13" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="TC13"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Other_Request"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-13" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
-            <requirement ID="Test-1235"/>
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Negative: user cannot open another user's request"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Other_Request"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-13" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Verifies that a signed-in user opening another user's request is denied and the attempt is recorded without revealing the request exists."/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Other_Request"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-13" negative="false" suppressNewLine="false" triggerType="Preconditions">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Customer account is signed in&#10;Another user's request exists"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Other_Request"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-13" negative="false" suppressNewLine="false" triggerType="Test_Data">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="user_type=Customer&#10;login_status=Signed_In&#10;requested_action=View_Request&#10;request_ownership=Other_Request"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Other_Request"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-13" negative="false" suppressNewLine="false" triggerType="Test_Steps">
-            <focus-ctd-multiple-template>
-                <focus-ctd-multiple-template-testSteps>
-                    <focus-ctd-template text="Sign in as a Customer."/>
-                    <focus-ctd-template text="Attempt to open a loan request belonging to another user."/>
-                    <focus-ctd-template text="Verify access is denied and the attempt is recorded in the audit trail without revealing that the request exists."/>
-                </focus-ctd-multiple-template-testSteps>
-                <focus-ctd-multiple-template-expectedResults>
-                    <focus-ctd-template text="The Customer is signed in."/>
-                    <focus-ctd-template text="The attempt is made."/>
-                    <focus-ctd-template text="Access is denied, the attempt is recorded in the audit trail, and the response does not reveal that the request exists."/>
-                </focus-ctd-multiple-template-expectedResults>
-                <focus-ctd-multiple-template-additionalInfo/>
-            </focus-ctd-multiple-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Customer"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="login_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="request_ownership" operation="Equals">
-                <focus-ctd-cond-val value="Other_Request"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-14" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="TC14"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Other_Role"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Denied"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-14" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
-            <requirement ID="Test-1235"/>
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Access denied for a role without request access"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Other_Role"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Denied"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-14" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Verifies that an access attempt to a request by a role without rights is denied."/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Other_Role"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Denied"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-14" negative="false" suppressNewLine="false" triggerType="Preconditions">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="User with an Other_Role role is signed in&#10;A loan request exists"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Other_Role"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Denied"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-14" negative="false" suppressNewLine="false" triggerType="Test_Data">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="user_type=Other_Role&#10;session_status=Signed_In&#10;requested_action=View_Request&#10;access_status=Denied"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Other_Role"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Denied"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-14" negative="false" suppressNewLine="false" triggerType="Test_Steps">
-            <focus-ctd-multiple-template>
-                <focus-ctd-multiple-template-testSteps>
-                    <focus-ctd-template text="Sign in as a user with a role other than Customer or Loan Officer."/>
-                    <focus-ctd-template text="Attempt to open a loan request."/>
-                    <focus-ctd-template text="Verify access is denied and the request is not displayed."/>
-                </focus-ctd-multiple-template-testSteps>
-                <focus-ctd-multiple-template-expectedResults>
-                    <focus-ctd-template text="The user is signed in."/>
-                    <focus-ctd-template text="The attempt is made."/>
-                    <focus-ctd-template text="Access is denied and the request is not displayed."/>
-                </focus-ctd-multiple-template-expectedResults>
-                <focus-ctd-multiple-template-additionalInfo/>
-            </focus-ctd-multiple-template>
-            <focus-ctd-cond attribute="user_type" operation="Equals">
-                <focus-ctd-cond-val value="Other_Role"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="session_status" operation="Equals">
-                <focus-ctd-cond-val value="Signed_In"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="requested_action" operation="Equals">
-                <focus-ctd-cond-val value="View_Request"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="access_status" operation="Equals">
-                <focus-ctd-cond-val value="Denied"/>
+            <focus-ctd-cond attribute="login_credentials" operation="Equals">
+                <focus-ctd-cond-val value="Registered_Email_Password"/>
+            </focus-ctd-cond>
+            <focus-ctd-cond attribute="account_status" operation="Equals">
+                <focus-ctd-cond-val value="Locked"/>
             </focus-ctd-cond>
         </focus-ctd-trigger>
     </focus-ctd-decoration>
