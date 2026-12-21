@@ -10,7 +10,7 @@
         <model-identification-field name="Created By" partOfTag="false" value="dona.sebastian_agentic"/>
         <model-identification-field name="Created Date and Time" partOfTag="false" value="21 Dec 2026 10:54:37"/>
         <model-identification-field name="Updated By" partOfTag="false" value="dona.sebastian"/>
-        <model-identification-field name="Updated Date and Time" partOfTag="false" value="21 Dec 2026 10:55:52"/>
+        <model-identification-field name="Updated Date and Time" partOfTag="false" value="21 Dec 2026 10:56:45"/>
         <model-identification-field name="Application Sub Function" partOfTag="true" value="agentic_generated"/>
         <model-identification-field name="Test Stage" partOfTag="false" value=""/>
         <model-identification-field name="Criticality" partOfTag="false" value=""/>
@@ -22,9 +22,9 @@
         <model-identification-field name="Use attribute pool" partOfTag="false" value="false"/>
     </model-identification>
     <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="user_type" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @5 @sample_Banking @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
-        <value name="Customer" neg-value="false" weight="0"/>
-        <value name="Loan_Officer" neg-value="false" weight="0"/>
-        <value name="Other_Role" neg-value="true" weight="0"/>
+        <value name="Customer" neg-value="false" weight="1"/>
+        <value name="Loan_Officer" neg-value="false" weight="1"/>
+        <value name="Other_Role" neg-value="true" weight="1"/>
         <requirement ID="Test-123"/>
     </attribute>
     <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="session_status" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @5 @sample_Banking @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
