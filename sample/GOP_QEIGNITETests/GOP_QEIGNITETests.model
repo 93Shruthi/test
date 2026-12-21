@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE focus-model [
+]>
+<!----><focus-model auxDataFilesFolder="" classifyAttributesEnabled="false" frea_ai_smart_comment="" inputOutput="false" manual="true">
+    <model-identification modelTag="@sample @1.1 @sample_Banking @ffffffffff">
+        <model-identification-field name="Application Name" partOfTag="true" value="sample"/>
+        <model-identification-field name="Application code version #" partOfTag="true" value="1.1"/>
+        <model-identification-field name="Application Function" partOfTag="true" value="sample_Banking"/>
+        <model-identification-field name="Updated Reason" partOfTag="false" value="New Model"/>
+        <model-identification-field name="Created By" partOfTag="false" value="superadmin"/>
+        <model-identification-field name="Created Date and Time" partOfTag="false" value="16 Dec 2026 09:04:39"/>
+        <model-identification-field name="Updated By" partOfTag="false" value="superadmin"/>
+        <model-identification-field name="Updated Date and Time" partOfTag="false" value="17 Dec 2026 12:30:14"/>
+        <model-identification-field name="Application Sub Function" partOfTag="true" value="ffffffffff"/>
+        <model-identification-field name="Test Stage" partOfTag="false" value=""/>
+        <model-identification-field name="Criticality" partOfTag="false" value=""/>
+        <model-identification-field name="Project" partOfTag="false" value=""/>
+        <model-identification-field name="Epic" partOfTag="false" value=""/>
+        <model-identification-field name="Feature" partOfTag="false" value=""/>
+        <model-identification-field name="User Story" partOfTag="false" value=""/>
+        <model-identification-field name="Git Comments" partOfTag="false" value=""/>
+        <model-identification-field name="Use attribute pool" partOfTag="false" value="false"/>
+    </model-identification>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="GOP_QEIGNITETests$target_system" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.1 @sample_Banking @ffffffffff" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="SAP_DC77" neg-value="false" weight="1"/>
+        <value name="SAP_DC55" neg-value="false" weight="1"/>
+        <value name="Adobe" neg-value="false" weight="1"/>
+        <value name="Atlas" neg-value="false" weight="1"/>
+        <value name="MPS_WEB" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="GOP_QEIGNITETests$item_validity" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.1 @sample_Banking @ffffffffff" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Valid_Item" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="GOP_QEIGNITETests$order_line_type" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.1 @sample_Banking @ffffffffff" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Ship_Set" neg-value="false" weight="1"/>
+        <value name="Multi_Line" neg-value="false" weight="1"/>
+        <value name="Single_Line" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="GOP_QEIGNITETests$atp_esd_result" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.1 @sample_Banking @ffffffffff" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Available" neg-value="false" weight="1"/>
+        <value name="Not_Available" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="GOP_QEIGNITETests$gop_function" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.1 @sample_Banking @ffffffffff" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Inventory_Availability_Publishing" neg-value="false" weight="1"/>
+        <value name="ATP_ESD_Calculation" neg-value="false" weight="1"/>
+        <value name="Allocation_Management" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="GOP_QEIGNITETests$update_type" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.1 @sample_Banking @ffffffffff" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Ad_Hoc_Incremental" neg-value="false" weight="1"/>
+        <value name="Scheduled_Incremental" neg-value="false" weight="1"/>
+        <value name="Full_Snapshot" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="GOP_QEIGNITETests$data_validation" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.1 @sample_Banking @ffffffffff" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Complete" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="GOP_QEIGNITETests$allocation_total" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.1 @sample_Banking @ffffffffff" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="100_Percent" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="GOP_QEIGNITETests$warehouse_split" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.1 @sample_Banking @ffffffffff" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Multi_Warehouse" neg-value="false" weight="1"/>
+        <value name="Single_Warehouse" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="GOP_QEIGNITETests$payload_validation_result" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.1 @sample_Banking @ffffffffff" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Validated" neg-value="false" weight="1"/>
+        <value name="Rejected" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="GOP_QEIGNITETests$time_fence" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.1 @sample_Banking @ffffffffff" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Infinite_Time_Fence" neg-value="false" weight="1"/>
+        <value name="Current_Week" neg-value="false" weight="1"/>
+        <value name="NotApplicable" neg-value="false" weight="1"/>
+        <value name="Future_Week" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="GOP_QEIGNITETests$channel_demand_mapping" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.1 @sample_Banking @ffffffffff" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Mapped" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="GOP_QEIGNITETests$distribution_center" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.1 @sample_Banking @ffffffffff" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="DC77" neg-value="false" weight="1"/>
+        <value name="DC55" neg-value="false" weight="1"/>
+        <value name="DC20" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="GOP_QEIGNITETests$ingestion_channel" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.1 @sample_Banking @ffffffffff" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="SFTP" neg-value="false" weight="1"/>
+        <value name="OIC" neg-value="false" weight="1"/>
+        <value name="Control_M" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="GOP_QEIGNITETests$item_allocation_status" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.1 @sample_Banking @ffffffffff" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Pre_Order" neg-value="false" weight="1"/>
+        <value name="Non_Allocated" neg-value="false" weight="1"/>
+        <value name="Allocated" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="GOP_QEIGNITETests$esd_override" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.1 @sample_Banking @ffffffffff" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="No_Override" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="GOP_QEIGNITETests$job_status" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.1 @sample_Banking @ffffffffff" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Completed" neg-value="false" weight="1"/>
+        <value name="Failed" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="GOP_QEIGNITETests$calculation_status" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.1 @sample_Banking @ffffffffff" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Success" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="GOP_QEIGNITETests$backorder_flag" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.1 @sample_Banking @ffffffffff" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Yes" neg-value="false" weight="1"/>
+        <value name="NotApplicable" neg-value="false" weight="1"/>
+        <value name="No" neg-value="false" weight="1"/>
+    </attribute>
+    <coverage-reqs-sets defaultCoverageRequirementsSet="vfgdf">
+        <coverage-reqs-set description="ddddd" name="vfgdf">
+            <coverage-req>
+                <attribute name="GOP_QEIGNITETests$target_system"/>
+                <attribute name="GOP_QEIGNITETests$item_validity"/>
+                <attribute name="GOP_QEIGNITETests$order_line_type"/>
+                <attribute name="GOP_QEIGNITETests$atp_esd_result"/>
+                <attribute name="GOP_QEIGNITETests$gop_function"/>
+                <attribute name="GOP_QEIGNITETests$update_type"/>
+                <attribute name="GOP_QEIGNITETests$data_validation"/>
+                <attribute name="GOP_QEIGNITETests$allocation_total"/>
+                <attribute name="GOP_QEIGNITETests$warehouse_split"/>
+                <attribute name="GOP_QEIGNITETests$payload_validation_result"/>
+                <attribute name="GOP_QEIGNITETests$time_fence"/>
+                <attribute name="GOP_QEIGNITETests$channel_demand_mapping"/>
+                <attribute name="GOP_QEIGNITETests$distribution_center"/>
+                <attribute name="GOP_QEIGNITETests$ingestion_channel"/>
+                <attribute name="GOP_QEIGNITETests$item_allocation_status"/>
+                <attribute name="GOP_QEIGNITETests$esd_override"/>
+                <attribute name="GOP_QEIGNITETests$job_status"/>
+                <attribute name="GOP_QEIGNITETests$calculation_status"/>
+                <attribute name="GOP_QEIGNITETests$backorder_flag"/>
+                <coverage-goal coverage-goal-val="2"/>
+            </coverage-req>
+        </coverage-reqs-set>
+    </coverage-reqs-sets>
+    <neg-coverage-reqs-sets defaultCoverageRequirementsSet="SingleNegativeCoverageRequirementsSet" isAutoNegCoverageRequirements="true">
+        <coverage-reqs-set description="" name="SingleNegativeCoverageRequirementsSet"/>
+    </neg-coverage-reqs-sets>
+    <focus-ctd-decoration decorationName="DefaultTestCaseNameDecoration" decorationType="testCaseName" isActiveDecoration="false"/>
+    <focus-ctd-decoration decorationName="DefaultFreeStyleDecoration" decorationType="freeStyle" isActiveDecoration="false"/>
+    <focus-ctd-decoration decorationName="DefaultCucumberDecoration" decorationType="cucumberDecoration" isActiveDecoration="false"/>
+    <focus-ctd-decoration decorationName="DefaultStructuredDecoration" decorationType="structuredDecoration" isActiveDecoration="true"/>
+    <deactivates/>
+    <attrs-to-delete/>
+    <pool_comments/>
+    <db-dependencies/>
+    <focus-ctd-model-sync>
+        <focus-ctd-model-sync-mult/>
+        <focus-ctd-model-sync-na/>
+    </focus-ctd-model-sync>
+</focus-model>
