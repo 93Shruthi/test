@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE focus-model [
 ]>
-<!--A banking test model covering login credentials, authentication status, failed attempts, and account status.--><focus-model auxDataFilesFolder="" classifyAttributesEnabled="false" frea_ai_smart_comment="" inputOutput="false" manual="true">
-    <model-identification modelTag="@sample @6 @sample_Banking @agentic_generated">
+<!--A banking test model covering login credentials, and authentication status.--><focus-model auxDataFilesFolder="" classifyAttributesEnabled="false" frea_ai_smart_comment="" inputOutput="false" manual="true">
+    <model-identification modelTag="@sample @1 @sample_Banking @agentic_generated">
         <model-identification-field name="Application Name" partOfTag="true" value="sample"/>
-        <model-identification-field name="Application code version #" partOfTag="true" value="6"/>
+        <model-identification-field name="Application code version #" partOfTag="true" value="1"/>
         <model-identification-field name="Application Function" partOfTag="true" value="sample_Banking"/>
         <model-identification-field name="Updated Reason" partOfTag="false" value="New Model"/>
-        <model-identification-field name="Created By" partOfTag="false" value="dona.sebastian_agentic"/>
-        <model-identification-field name="Created Date and Time" partOfTag="false" value="21 Dec 2026 11:09:12"/>
-        <model-identification-field name="Updated By" partOfTag="false" value="dona.sebastian"/>
-        <model-identification-field name="Updated Date and Time" partOfTag="false" value="21 Dec 2026 11:10:26"/>
+        <model-identification-field name="Created By" partOfTag="false" value="geethu.johnson_agentic"/>
+        <model-identification-field name="Created Date and Time" partOfTag="false" value="22 Dec 2026 07:08:59"/>
+        <model-identification-field name="Updated By" partOfTag="false" value="geethu.johnson"/>
+        <model-identification-field name="Updated Date and Time" partOfTag="false" value="22 Dec 2026 07:19:37"/>
         <model-identification-field name="Application Sub Function" partOfTag="true" value="agentic_generated"/>
         <model-identification-field name="Test Stage" partOfTag="false" value=""/>
         <model-identification-field name="Criticality" partOfTag="false" value=""/>
@@ -21,28 +21,18 @@
         <model-identification-field name="Git Comments" partOfTag="false" value=""/>
         <model-identification-field name="Use attribute pool" partOfTag="false" value="false"/>
     </model-identification>
-    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="login_credentials" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @6 @sample_Banking @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
-        <value name="Registered_Email_Password" neg-value="false" weight="0"/>
-        <value name="invalid_credentials" neg-value="true" weight="0"/>
-        <requirement ID="MRM019nnnnnnnnnnnnn"/>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="login_credentials" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1 @sample_Banking @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Email_And_Password" neg-value="false" weight="1"/>
+        <value name="invalid_credentials" neg-value="true" weight="1"/>
+        <requirement ID="REQ-016-test"/>
     </attribute>
-    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="authentication_status" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @6 @sample_Banking @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
-        <value name="Authenticated" neg-value="false" weight="0"/>
-        <value name="Not_Authenticated" neg-value="true" weight="0"/>
-        <requirement ID="MRM019nnnnnnnnnnnnn"/>
-    </attribute>
-    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="failed_attempts" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @6 @sample_Banking @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
-        <value name="Less_Than_Five" neg-value="false" weight="0"/>
-        <value name="Five_Consecutive" neg-value="true" weight="0"/>
-        <requirement ID="MRM019nnnnnnnnnnnnn"/>
-    </attribute>
-    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="account_status" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @6 @sample_Banking @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
-        <value name="Unlocked" neg-value="false" weight="0"/>
-        <value name="Locked" neg-value="true" weight="0"/>
-        <requirement ID="MRM019nnnnnnnnnnnnn"/>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="authentication_status" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1 @sample_Banking @agentic_generated" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Authenticated" neg-value="false" weight="1"/>
+        <value name="Not_Authenticated" neg-value="true" weight="1"/>
+        <requirement ID="REQ-016-test"/>
     </attribute>
     <restriction expression="!(login_credentials.equals(&quot;invalid_credentials&quot;)) || !authentication_status.equals(&quot;Authenticated&quot;)" group="" groupedExpression="!(login_credentials.equals(&quot;invalid_credentials&quot;)) || !authentication_status.equals(&quot;Authenticated&quot;)" iff="false" isActive="false" isAutoGenerated="false" name="" type="If-Then">
-        <requirement ID="MRM019nnnnnnnnnnnnn"/>
+        <requirement ID="REQ-016-test"/>
         <if-expr is_or="false">
             <focus-ctd-cond attribute="login_credentials" operation="Equals">
                 <focus-ctd-cond-val value="invalid_credentials"/>
@@ -54,41 +44,20 @@
             </focus-ctd-cond>
         </then-expr>
     </restriction>
-    <restriction expression="!(failed_attempts.equals(&quot;Five_Consecutive&quot;)) || !account_status.equals(&quot;Unlocked&quot;)" group="" groupedExpression="!(failed_attempts.equals(&quot;Five_Consecutive&quot;)) || !account_status.equals(&quot;Unlocked&quot;)" iff="false" isActive="false" isAutoGenerated="false" name="" type="If-Then">
-        <requirement ID="MRM019nnnnnnnnnnnnn"/>
-        <if-expr is_or="false">
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Five_Consecutive"/>
-            </focus-ctd-cond>
-        </if-expr>
-        <then-expr is_or="false">
-            <focus-ctd-cond attribute="account_status" operation="Doesn't Equal">
-                <focus-ctd-cond-val value="Unlocked"/>
-            </focus-ctd-cond>
-        </then-expr>
-    </restriction>
     <negative-combination>
         <attr-value attribute="authentication_status" value="Not_Authenticated"/>
-    </negative-combination>
-    <negative-combination>
-        <attr-value attribute="failed_attempts" value="Five_Consecutive"/>
-    </negative-combination>
-    <negative-combination>
-        <attr-value attribute="account_status" value="Locked"/>
     </negative-combination>
     <negative-combination>
         <attr-value attribute="login_credentials" value="invalid_credentials"/>
     </negative-combination>
     <requirements-collection>
-        <requirement-node Ambiguity="" Complexity="Simple" DocumentName="" Keywords="" Ranking="2147483647" RequirementDescription="" RequirementId="MRM019nnnnnnnnnnnnn" Restrictions=""/>
+        <requirement-node Ambiguity="" Complexity="Simple" DocumentName="" Keywords="" Ranking="2147483647" RequirementDescription="" RequirementId="REQ-016-test" Restrictions=""/>
     </requirements-collection>
     <coverage-reqs-sets defaultCoverageRequirementsSet="Default">
         <coverage-reqs-set description="" name="Default">
             <coverage-req>
                 <attribute name="login_credentials"/>
                 <attribute name="authentication_status"/>
-                <attribute name="failed_attempts"/>
-                <attribute name="account_status"/>
                 <coverage-goal coverage-goal-val="1"/>
             </coverage-req>
         </coverage-reqs-set>
@@ -104,515 +73,15 @@
             <coverage-req>
                 <coverage-goal coverage-goal-val="1"/>
                 <negative-attribute-combination>
-                    <attribute name="failed_attempts"/>
-                </negative-attribute-combination>
-            </coverage-req>
-            <coverage-req>
-                <coverage-goal coverage-goal-val="1"/>
-                <negative-attribute-combination>
-                    <attribute name="account_status"/>
-                </negative-attribute-combination>
-            </coverage-req>
-            <coverage-req>
-                <coverage-goal coverage-goal-val="1"/>
-                <negative-attribute-combination>
                     <attribute name="login_credentials"/>
                 </negative-attribute-combination>
             </coverage-req>
         </coverage-reqs-set>
     </neg-coverage-reqs-sets>
     <focus-ctd-decoration decorationName="DefaultTestCaseNameDecoration" decorationType="testCaseName" isActiveDecoration="false"/>
-    <focus-ctd-decoration decorationName="DefaultFreeStyleDecoration" decorationType="freeStyle" isActiveDecoration="false"/>
+    <focus-ctd-decoration decorationName="DefaultFreeStyleDecoration" decorationType="freeStyle" isActiveDecoration="true"/>
     <focus-ctd-decoration decorationName="DefaultCucumberDecoration" decorationType="cucumberDecoration" isActiveDecoration="false"/>
-    <focus-ctd-decoration decorationName="DefaultStructuredDecoration" decorationType="structuredDecoration" isActiveDecoration="true">
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-1" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="TC1"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Less_Than_Five"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Unlocked"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="authentication_status" operation="Equals">
-                <focus-ctd-cond-val value="Authenticated"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-1" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
-            <requirement ID="MRM019nnnnnnnnnnnnn"/>
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Successful login with registered email and password grants access"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Less_Than_Five"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Unlocked"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="authentication_status" operation="Equals">
-                <focus-ctd-cond-val value="Authenticated"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-1" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Verifies that a registered user with valid credentials, fewer than five failed attempts, and an unlocked account is authenticated and granted access."/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Less_Than_Five"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Unlocked"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="authentication_status" operation="Equals">
-                <focus-ctd-cond-val value="Authenticated"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-1" negative="false" suppressNewLine="false" triggerType="Preconditions">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="A registered user account exists with a known email address and password&#10;The user has fewer than five consecutive unsuccessful login attempts&#10;The user account is unlocked"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Less_Than_Five"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Unlocked"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="authentication_status" operation="Equals">
-                <focus-ctd-cond-val value="Authenticated"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-1" negative="false" suppressNewLine="false" triggerType="Test_Data">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="login_credentials=Registered_Email_Password&#10;failed_attempts=Less_Than_Five&#10;account_status=Unlocked&#10;authentication_status=Authenticated"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Less_Than_Five"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Unlocked"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="authentication_status" operation="Equals">
-                <focus-ctd-cond-val value="Authenticated"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-1" negative="false" suppressNewLine="false" triggerType="Test_Steps">
-            <focus-ctd-multiple-template>
-                <focus-ctd-multiple-template-testSteps>
-                    <focus-ctd-template text="Open the system login function"/>
-                    <focus-ctd-template text="Enter the registered email address and the matching password for the registered user"/>
-                    <focus-ctd-template text="Submit the login credentials"/>
-                    <focus-ctd-template text="Verify the credentials are validated against the stored user information and access is granted"/>
-                </focus-ctd-multiple-template-testSteps>
-                <focus-ctd-multiple-template-expectedResults>
-                    <focus-ctd-template text="The login form accepts the registered email address and password"/>
-                    <focus-ctd-template text="The system receives the login submission"/>
-                    <focus-ctd-template text="The system validates the credentials as valid, grants access, and the user is authenticated"/>
-                    <focus-ctd-template text="The step completes as expected."/>
-                </focus-ctd-multiple-template-expectedResults>
-                <focus-ctd-multiple-template-additionalInfo/>
-            </focus-ctd-multiple-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Less_Than_Five"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Unlocked"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="authentication_status" operation="Equals">
-                <focus-ctd-cond-val value="Authenticated"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-2" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="TC2"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="invalid_credentials"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Less_Than_Five"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Unlocked"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-2" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
-            <requirement ID="MRM019nnnnnnnnnnnnn"/>
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Invalid credentials display error and deny access below lock threshold"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="invalid_credentials"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Less_Than_Five"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Unlocked"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-2" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Verifies that invalid login credentials are rejected with an error message, access is not granted, and the account remains unlocked when fewer than five attempts have failed."/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="invalid_credentials"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Less_Than_Five"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Unlocked"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-2" negative="false" suppressNewLine="false" triggerType="Preconditions">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="A registered user account exists in the system&#10;The user has fewer than five consecutive unsuccessful login attempts&#10;The user account is unlocked"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="invalid_credentials"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Less_Than_Five"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Unlocked"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-2" negative="false" suppressNewLine="false" triggerType="Test_Data">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="login_credentials=invalid_credentials&#10;failed_attempts=Less_Than_Five&#10;account_status=Unlocked"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="invalid_credentials"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Less_Than_Five"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Unlocked"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-2" negative="false" suppressNewLine="false" triggerType="Test_Steps">
-            <focus-ctd-multiple-template>
-                <focus-ctd-multiple-template-testSteps>
-                    <focus-ctd-template text="Open the system login function"/>
-                    <focus-ctd-template text="Enter an email address and password that do not match any registered user's stored credentials"/>
-                    <focus-ctd-template text="Submit the login credentials"/>
-                    <focus-ctd-template text="Verify the error message and that access is not granted"/>
-                    <focus-ctd-template text="Verify the account is not locked after this unsuccessful attempt"/>
-                </focus-ctd-multiple-template-testSteps>
-                <focus-ctd-multiple-template-expectedResults>
-                    <focus-ctd-template text="The login form accepts the entered email address and password"/>
-                    <focus-ctd-template text="The system receives the login submission"/>
-                    <focus-ctd-template text="The step completes as expected."/>
-                    <focus-ctd-template text="The user is not authenticated and access is not granted"/>
-                    <focus-ctd-template text="The account status remains Unlocked"/>
-                </focus-ctd-multiple-template-expectedResults>
-                <focus-ctd-multiple-template-additionalInfo/>
-            </focus-ctd-multiple-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="invalid_credentials"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Less_Than_Five"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Unlocked"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-3" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="TC3"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Less_Than_Five"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Unlocked"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="authentication_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Authenticated"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-3" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
-            <requirement ID="MRM019nnnnnnnnnnnnn"/>
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Valid credentials with Not_Authenticated outcome deny access"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Less_Than_Five"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Unlocked"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="authentication_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Authenticated"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-3" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Verifies that when the system does not authenticate a user with valid registered credentials, access is not granted and the account remains unlocked below the lock threshold."/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Less_Than_Five"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Unlocked"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="authentication_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Authenticated"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-3" negative="false" suppressNewLine="false" triggerType="Preconditions">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="A registered user account exists with a known email address and password&#10;The user has fewer than five consecutive unsuccessful login attempts&#10;The user account is unlocked"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Less_Than_Five"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Unlocked"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="authentication_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Authenticated"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-3" negative="false" suppressNewLine="false" triggerType="Test_Data">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="login_credentials=Registered_Email_Password&#10;failed_attempts=Less_Than_Five&#10;account_status=Unlocked&#10;authentication_status=Not_Authenticated"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Less_Than_Five"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Unlocked"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="authentication_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Authenticated"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-3" negative="false" suppressNewLine="false" triggerType="Test_Steps">
-            <focus-ctd-multiple-template>
-                <focus-ctd-multiple-template-testSteps>
-                    <focus-ctd-template text="Open the system login function"/>
-                    <focus-ctd-template text="Enter the registered email address and the matching password"/>
-                    <focus-ctd-template text="Submit the login credentials"/>
-                    <focus-ctd-template text="Verify the authentication result and that access is not granted"/>
-                </focus-ctd-multiple-template-testSteps>
-                <focus-ctd-multiple-template-expectedResults>
-                    <focus-ctd-template text="The login form accepts the registered email address and password"/>
-                    <focus-ctd-template text="The system receives the login submission"/>
-                    <focus-ctd-template text="The user is not authenticated and access is not granted; access is granted only when valid credentials are provided and validated"/>
-                    <focus-ctd-template text="The step completes as expected."/>
-                </focus-ctd-multiple-template-expectedResults>
-                <focus-ctd-multiple-template-additionalInfo/>
-            </focus-ctd-multiple-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Less_Than_Five"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Unlocked"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="authentication_status" operation="Equals">
-                <focus-ctd-cond-val value="Not_Authenticated"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-4" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="TC4"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Five_Consecutive"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-4" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
-            <requirement ID="MRM019nnnnnnnnnnnnn"/>
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Five consecutive failed attempts lock the account"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Five_Consecutive"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-4" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Verifies that after five consecutive unsuccessful login attempts the account is temporarily locked and the user is denied access."/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Five_Consecutive"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-4" negative="false" suppressNewLine="false" triggerType="Preconditions">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="A registered user account exists with a known email address and password&#10;The user has made five consecutive unsuccessful login attempts with invalid credentials&#10;The user account was unlocked before the unsuccessful attempts"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Five_Consecutive"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-4" negative="false" suppressNewLine="false" triggerType="Test_Data">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="login_credentials=Registered_Email_Password&#10;failed_attempts=Five_Consecutive"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Five_Consecutive"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-4" negative="false" suppressNewLine="false" triggerType="Test_Steps">
-            <focus-ctd-multiple-template>
-                <focus-ctd-multiple-template-testSteps>
-                    <focus-ctd-template text="Open the system login function"/>
-                    <focus-ctd-template text="Enter the registered email address and the matching password after the fifth consecutive unsuccessful login attempt"/>
-                    <focus-ctd-template text="Submit the login credentials"/>
-                    <focus-ctd-template text="Verify the account is temporarily locked and access is not granted"/>
-                </focus-ctd-multiple-template-testSteps>
-                <focus-ctd-multiple-template-expectedResults>
-                    <focus-ctd-template text="The login form accepts the registered email address and password"/>
-                    <focus-ctd-template text="The system receives the login submission"/>
-                    <focus-ctd-template text="The account is temporarily locked after five consecutive unsuccessful login attempts and access is not granted; the account status is Locked"/>
-                    <focus-ctd-template text="The step completes as expected."/>
-                </focus-ctd-multiple-template-expectedResults>
-                <focus-ctd-multiple-template-additionalInfo/>
-            </focus-ctd-multiple-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="failed_attempts" operation="Equals">
-                <focus-ctd-cond-val value="Five_Consecutive"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case id-5" negative="false" suppressNewLine="false" triggerType="TEST_CASE_ID">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="TC5"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Locked"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="testcase-5" negative="false" suppressNewLine="false" triggerType="Test_Case_Name">
-            <requirement ID="MRM019nnnnnnnnnnnnn"/>
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Locked account denies login with valid credentials"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Locked"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test case description-5" negative="false" suppressNewLine="false" triggerType="Test_Case_Description">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="Verifies that a temporarily locked account does not grant access even when the registered email address and password are entered."/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Locked"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="pre requisite-5" negative="false" suppressNewLine="false" triggerType="Preconditions">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="A registered user account exists with a known email address and password&#10;The user account is temporarily locked after five consecutive unsuccessful login attempts"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Locked"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test data-5" negative="false" suppressNewLine="false" triggerType="Test_Data">
-            <focus-ctd-single-template>
-                <focus-ctd-template text="login_credentials=Registered_Email_Password&#10;account_status=Locked"/>
-            </focus-ctd-single-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Locked"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-        <focus-ctd-trigger appliance="ALWAYS" is_or="false" name="test step-5" negative="false" suppressNewLine="false" triggerType="Test_Steps">
-            <focus-ctd-multiple-template>
-                <focus-ctd-multiple-template-testSteps>
-                    <focus-ctd-template text="Open the system login function"/>
-                    <focus-ctd-template text="Enter the registered email address and the matching password"/>
-                    <focus-ctd-template text="Submit the login credentials"/>
-                    <focus-ctd-template text="Verify that access is not granted while the account is locked"/>
-                </focus-ctd-multiple-template-testSteps>
-                <focus-ctd-multiple-template-expectedResults>
-                    <focus-ctd-template text="The login form accepts the registered email address and password"/>
-                    <focus-ctd-template text="The system receives the login submission"/>
-                    <focus-ctd-template text="; the user is not authenticated and access is not granted while the account is Locked"/>
-                    <focus-ctd-template text="The step completes as expected."/>
-                </focus-ctd-multiple-template-expectedResults>
-                <focus-ctd-multiple-template-additionalInfo/>
-            </focus-ctd-multiple-template>
-            <focus-ctd-cond attribute="login_credentials" operation="Equals">
-                <focus-ctd-cond-val value="Registered_Email_Password"/>
-            </focus-ctd-cond>
-            <focus-ctd-cond attribute="account_status" operation="Equals">
-                <focus-ctd-cond-val value="Locked"/>
-            </focus-ctd-cond>
-        </focus-ctd-trigger>
-    </focus-ctd-decoration>
+    <focus-ctd-decoration decorationName="DefaultStructuredDecoration" decorationType="structuredDecoration" isActiveDecoration="false"/>
     <deactivates/>
     <attrs-to-delete/>
     <pool_comments/>
