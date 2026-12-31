@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE focus-model [
+]>
+<!----><focus-model auxDataFilesFolder="" classifyAttributesEnabled="false" frea_ai_smart_comment="" inputOutput="false" manual="true">
+    <model-identification modelTag="@sample @1.8 @sample_Banking @ggggg">
+        <model-identification-field name="Application Name" partOfTag="true" value="sample"/>
+        <model-identification-field name="Application code version #" partOfTag="true" value="1.8"/>
+        <model-identification-field name="Application Function" partOfTag="true" value="sample_Banking"/>
+        <model-identification-field name="Updated Reason" partOfTag="false" value="New Model"/>
+        <model-identification-field name="Created By" partOfTag="false" value="superadmin"/>
+        <model-identification-field name="Created Date and Time" partOfTag="false" value="18 Dec 2026 13:49:21"/>
+        <model-identification-field name="Updated By" partOfTag="false" value="superadmin"/>
+        <model-identification-field name="Updated Date and Time" partOfTag="false" value="31 Dec 2026 12:14:04"/>
+        <model-identification-field name="Application Sub Function" partOfTag="true" value="ggggg"/>
+        <model-identification-field name="Test Stage" partOfTag="false" value=""/>
+        <model-identification-field name="Criticality" partOfTag="false" value=""/>
+        <model-identification-field name="Project" partOfTag="false" value=""/>
+        <model-identification-field name="Epic" partOfTag="false" value=""/>
+        <model-identification-field name="Feature" partOfTag="false" value=""/>
+        <model-identification-field name="User Story" partOfTag="false" value=""/>
+        <model-identification-field name="Git Comments" partOfTag="false" value=""/>
+        <model-identification-field name="Use attribute pool" partOfTag="false" value="false"/>
+    </model-identification>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="testcsvabssvalidationfinal1$DELIVERY" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.8 @sample_Banking @ggggg" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="oneMonth" neg-value="false" weight="1"/>
+        <value name="oneWeek" neg-value="false" weight="1"/>
+        <value name="ground" neg-value="false" weight="1"/>
+        <value name="immidiate" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="testcsvabssvalidationfinal1$PHONE" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.8 @sample_Banking @ggggg" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="1" neg-value="false" weight="1"/>
+        <value name="2" neg-value="false" weight="1"/>
+        <value name="ground" neg-value="false" weight="1"/>
+        <value name="4" neg-value="false" weight="1"/>
+        <value name="5" neg-value="false" weight="1"/>
+        <value name="6" neg-value="false" weight="1"/>
+        <value name="7" neg-value="false" weight="1"/>
+        <value name="8" neg-value="false" weight="1"/>
+        <value name="9" neg-value="false" weight="1"/>
+        <value name="10" neg-value="false" weight="1"/>
+        <value name="11" neg-value="false" weight="1"/>
+        <value name="12" neg-value="false" weight="1"/>
+        <value name="13" neg-value="false" weight="1"/>
+        <value name="14" neg-value="false" weight="1"/>
+        <value name="15" neg-value="false" weight="1"/>
+        <value name="16" neg-value="false" weight="1"/>
+        <value name="17" neg-value="false" weight="1"/>
+        <value name="18" neg-value="false" weight="1"/>
+        <value name="19" neg-value="false" weight="1"/>
+        <value name="20" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="testcsvabssvalidationfinal1$DESTINATION" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.8 @sample_Banking @ggggg" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="foreign" neg-value="false" weight="1"/>
+        <value name="ground" neg-value="false" weight="1"/>
+        <value name="local" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="testcsvabssvalidationfinal1$EXPORT_CONTROL" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.8 @sample_Banking @ggggg" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="yes" neg-value="false" weight="1"/>
+        <value name="ground" neg-value="false" weight="1"/>
+        <value name="no" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="testcsvabssvalidationfinal1$NAME" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.8 @sample_Banking @ggggg" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="PersonalServer" neg-value="false" weight="1"/>
+        <value name="ground" neg-value="false" weight="1"/>
+        <value name="xbox" neg-value="false" weight="1"/>
+        <value name="pc" neg-value="false" weight="1"/>
+        <value name="dvd" neg-value="false" weight="1"/>
+        <value name="laptop" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="testcsvabssvalidationfinal1$CITY" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.8 @sample_Banking @ggggg" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="city3" neg-value="false" weight="1"/>
+        <value name="city2" neg-value="false" weight="1"/>
+        <value name="ground" neg-value="false" weight="1"/>
+        <value name="city1" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="testcsvabssvalidationfinal1$STATUS" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.8 @sample_Banking @ggggg" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="outOfStuck" neg-value="false" weight="1"/>
+        <value name="InStock" neg-value="false" weight="1"/>
+        <value name="ground" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="testcsvabssvalidationfinal1$STATE" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.8 @sample_Banking @ggggg" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="state3" neg-value="false" weight="1"/>
+        <value name="state2" neg-value="false" weight="1"/>
+        <value name="ground" neg-value="false" weight="1"/>
+        <value name="state1" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="testcsvabssvalidationfinal1$ZIP" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.8 @sample_Banking @ggggg" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="8817" neg-value="false" weight="1"/>
+        <value name="ground" neg-value="false" weight="1"/>
+        <value name="8822" neg-value="false" weight="1"/>
+        <value name="8827" neg-value="false" weight="1"/>
+        <value name="8832" neg-value="false" weight="1"/>
+        <value name="8837" neg-value="false" weight="1"/>
+        <value name="8842" neg-value="false" weight="1"/>
+        <value name="8847" neg-value="false" weight="1"/>
+        <value name="8852" neg-value="false" weight="1"/>
+        <value name="8857" neg-value="false" weight="1"/>
+        <value name="8862" neg-value="false" weight="1"/>
+        <value name="8867" neg-value="false" weight="1"/>
+        <value name="8872" neg-value="false" weight="1"/>
+        <value name="8877" neg-value="false" weight="1"/>
+        <value name="8882" neg-value="false" weight="1"/>
+        <value name="8887" neg-value="false" weight="1"/>
+        <value name="8892" neg-value="false" weight="1"/>
+        <value name="8897" neg-value="false" weight="1"/>
+        <value name="8902" neg-value="false" weight="1"/>
+        <value name="8907" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="testcsvabssvalidationfinal1$AVAILABILITY" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.8 @sample_Banking @ggggg" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Available" neg-value="false" weight="1"/>
+        <value name="outOfStuck" neg-value="false" weight="1"/>
+        <value name="ground" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="testcsvabssvalidationfinal1$FIRST_NAME" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.8 @sample_Banking @ggggg" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="ground" neg-value="false" weight="1"/>
+        <value name="air" neg-value="false" weight="1"/>
+        <value name="Female Names" neg-value="false" weight="1"/>
+        <value name="Male Names" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="testcsvabssvalidationfinal1$LAST_NAME" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.8 @sample_Banking @ggggg" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Johnson" neg-value="false" weight="1"/>
+        <value name="ground" neg-value="false" weight="1"/>
+        <value name="Williams" neg-value="false" weight="1"/>
+        <value name="Smith" neg-value="false" weight="1"/>
+        <value name="Jones" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="testcsvabssvalidationfinal1$SHIPPING" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.8 @sample_Banking @ggggg" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="air" neg-value="false" weight="1"/>
+        <value name="ground" neg-value="false" weight="1"/>
+        <value name="sea" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="testcsvabssvalidationfinal1$CREDIT_STATUS" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.8 @sample_Banking @ggggg" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="invalid" neg-value="false" weight="1"/>
+        <value name="valid" neg-value="false" weight="1"/>
+        <value name="ground" neg-value="false" weight="1"/>
+    </attribute>
+    <attribute attr_class="NONE" dependencies="false" description="" group="" iotype="NEITHER" name="testcsvabssvalidationfinal1$ISSUER" parentDetailsApplicationName="" parentDetailsFunctionality="" parentDetailsModel="" parentDetailsModelTag="@sample @1.8 @sample_Banking @ggggg" parentDetailsPortfolio="" parentDetailsTenantId="" parentDetailsUsername="" poolId="" revision="" type="STRING">
+        <value name="Visa" neg-value="false" weight="1"/>
+        <value name="AmiricanExpress" neg-value="false" weight="1"/>
+        <value name="ground" neg-value="false" weight="1"/>
+        <value name="BankOfAmerica" neg-value="false" weight="1"/>
+    </attribute>
+    <coverage-reqs-sets defaultCoverageRequirementsSet="vfgdfs">
+        <coverage-reqs-set description="dsdsd" name="vfgdfs">
+            <coverage-req>
+                <attribute name="testcsvabssvalidationfinal1$DELIVERY"/>
+                <attribute name="testcsvabssvalidationfinal1$PHONE"/>
+                <attribute name="testcsvabssvalidationfinal1$DESTINATION"/>
+                <attribute name="testcsvabssvalidationfinal1$EXPORT_CONTROL"/>
+                <attribute name="testcsvabssvalidationfinal1$NAME"/>
+                <attribute name="testcsvabssvalidationfinal1$CITY"/>
+                <attribute name="testcsvabssvalidationfinal1$STATUS"/>
+                <attribute name="testcsvabssvalidationfinal1$STATE"/>
+                <attribute name="testcsvabssvalidationfinal1$ZIP"/>
+                <attribute name="testcsvabssvalidationfinal1$AVAILABILITY"/>
+                <attribute name="testcsvabssvalidationfinal1$FIRST_NAME"/>
+                <attribute name="testcsvabssvalidationfinal1$LAST_NAME"/>
+                <attribute name="testcsvabssvalidationfinal1$SHIPPING"/>
+                <attribute name="testcsvabssvalidationfinal1$CREDIT_STATUS"/>
+                <attribute name="testcsvabssvalidationfinal1$ISSUER"/>
+                <coverage-goal coverage-goal-val="1"/>
+            </coverage-req>
+        </coverage-reqs-set>
+    </coverage-reqs-sets>
+    <neg-coverage-reqs-sets defaultCoverageRequirementsSet="SingleNegativeCoverageRequirementsSet" isAutoNegCoverageRequirements="true">
+        <coverage-reqs-set description="" name="SingleNegativeCoverageRequirementsSet"/>
+    </neg-coverage-reqs-sets>
+    <focus-ctd-decoration decorationName="DefaultTestCaseNameDecoration" decorationType="testCaseName" isActiveDecoration="false"/>
+    <focus-ctd-decoration decorationName="DefaultFreeStyleDecoration" decorationType="freeStyle" isActiveDecoration="true"/>
+    <focus-ctd-decoration decorationName="DefaultCucumberDecoration" decorationType="cucumberDecoration" isActiveDecoration="false"/>
+    <focus-ctd-decoration decorationName="DefaultStructuredDecoration" decorationType="structuredDecoration" isActiveDecoration="false"/>
+    <deactivates/>
+    <attrs-to-delete/>
+    <pool_comments/>
+    <db-dependencies/>
+    <focus-ctd-model-sync>
+        <focus-ctd-model-sync-mult/>
+        <focus-ctd-model-sync-na/>
+    </focus-ctd-model-sync>
+</focus-model>
